@@ -112,7 +112,7 @@ export const home = {
     fr: "Chargé du projet Gharsa chez Rehla for Sustainable Development. Tripoli, Libye",
   },
   cta: { en: "See my work", es: "Ver mi trabajo", fr: "Voir mon travail" },
-  portrait: { en: "Islam Hamdan in a Rehla field vest", es: "Islam Hamdan con el chaleco de campo de Rehla", fr: "Islam Hamdan en gilet de terrain Rehla" },
+  portrait: { en: "Islam Hamdan in a navy suit", es: "Islam Hamdan con traje azul marino", fr: "Islam Hamdan en costume bleu marine" },
   doTitle: { en: "What I do", es: "Qué hago", fr: "Ce que je fais" },
   does: [
     {

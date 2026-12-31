@@ -172,16 +172,16 @@
   },
   "portrait": {
    "id": "portrait",
-   "file": "portrait-85c2ca96",
-   "w": 1656,
-   "h": 2570,
+   "file": "portrait-fb99b3c7",
+   "w": 2393,
+   "h": 3074,
    "widths": [
     480,
     960,
     1600,
-    1656
+    2393
    ],
-   "tone": "rgb(216 200 184)"
+   "tone": "rgb(216 216 232)"
   },
   "register": {
    "id": "register",

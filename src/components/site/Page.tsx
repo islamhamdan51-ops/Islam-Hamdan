@@ -49,7 +49,7 @@ function Home({ lang }: { lang: Lang }) {
           </div>
           <p className="now">{home.now[lang]}</p>
         </div>
-        <div className="hero-photo"><Photo photo={sitePhoto("portrait")} alt={home.portrait[lang]} sizes="(min-width: 860px) 44vw, 100vw" eager /></div>
+        <div className="hero-photo"><Photo photo={sitePhoto("portrait")} alt={home.portrait[lang]} sizes="(min-width: 860px) max(44vw, 80vh), 100vw" eager /></div>
         <div className="row" aria-hidden="true">
           <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path pathLength={1} d="M0 26C160 8 300 34 470 22S800 10 930 24s190 8 270 0" /></svg>
           <Sprout /><Sprout /><Sprout /><Sprout />

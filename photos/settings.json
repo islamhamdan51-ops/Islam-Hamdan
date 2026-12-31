@@ -1,6 +1,6 @@
 {
   "site": {
-    "portrait": { "crop": [0.225, 0.13, 0.29, 0.6] },
+    "portrait": { "crop": [0.0986, 0.1, 0.5694, 0.9], "quality": 90 },
     "desert": { "balance": [1.06, 1.14, 0.95], "focus": "90% 50%" },
     "register": { "balance": [1.04, 1.13, 0.94], "focus": "85% 50%" },
     "wall": { "balance": [1, 1.11, 0.9], "focus": "30% 50%" },
