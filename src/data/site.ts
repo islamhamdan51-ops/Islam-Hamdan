@@ -1,0 +1,372 @@
+import type { SitePhoto } from "@/components/site/Photo";
+
+/* ---------- languages and pages ---------- */
+export const langs = ["en", "es", "fr"] as const;
+export type Lang = (typeof langs)[number];
+export type T = Record<Lang, string>;
+export const langNames: T = { en: "English", es: "Español", fr: "Français" };
+
+export const slugs = ["home", "environment", "blue-horizon", "projects", "experience", "education"] as const;
+export type PageId = (typeof slugs)[number];
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+/** English lives at the root, the other languages under /es/ and /fr/. */
+export const route = (lang: Lang, page: PageId) => `/${lang === "en" ? "" : `${lang}/`}${page === "home" ? "" : `${page}/`}`;
+export const href = (lang: Lang, page: PageId) => base + route(lang, page);
+export const allPaths = () => langs.flatMap((l) => slugs.map((p) => route(l, p).split("/").filter(Boolean)));
+export function locate(path: string[] = []): { lang: Lang; page: PageId } {
+  const lang = langs.find((l) => l === path[0]) ?? "en";
+  const page = slugs.find((s) => s === path[path.length - 1]) ?? "home";
+  return { lang, page };
+}
+
+export const pages: Record<PageId, { nav: T; title: T; intro: T }> = {
+  home: {
+    nav: { en: "Home", es: "Inicio", fr: "Accueil" },
+    title: { en: "Islam Hamdan, Environmental Project Officer", es: "Islam Hamdan, responsable de proyectos ambientales", fr: "Islam Hamdan, chargé de projets environnementaux" },
+    intro: {
+      en: "Islam Hamdan is Project Officer for Gharsa at Rehla for Sustainable Development in Tripoli, Libya, and founder of Blue Horizon and Manarah.",
+      es: "Islam Hamdan es responsable del proyecto Gharsa en Rehla for Sustainable Development, en Trípoli (Libia), y fundador de Blue Horizon y Manarah.",
+      fr: "Islam Hamdan est chargé du projet Gharsa chez Rehla for Sustainable Development à Tripoli, en Libye, et fondateur de Blue Horizon et de Manarah.",
+    },
+  },
+  environment: {
+    nav: { en: "Gharsa", es: "Gharsa", fr: "Gharsa" },
+    title: { en: "Gharsa: planting trees across Libya", es: "Gharsa: plantar árboles en toda Libia", fr: "Gharsa : planter des arbres dans toute la Libye" },
+    intro: {
+      en: "Gharsa is the tree-planting project of Rehla for Sustainable Development. I joined as a volunteer and now run it as project officer.",
+      es: "Gharsa es el proyecto de plantación de árboles de Rehla for Sustainable Development. Entré como voluntario y hoy soy su responsable.",
+      fr: "Gharsa est le projet de plantation d'arbres de Rehla for Sustainable Development. J'y suis entré comme bénévole et j'en suis aujourd'hui le chargé de projet.",
+    },
+  },
+  "blue-horizon": {
+    nav: { en: "Blue Horizon", es: "Blue Horizon", fr: "Blue Horizon" },
+    title: { en: "Blue Horizon", es: "Blue Horizon", fr: "Blue Horizon" },
+    intro: {
+      en: "An initiative I founded in January 2026 to protect the Libyan coast, together with the people who live from it.",
+      es: "Una iniciativa que fundé en enero de 2026 para proteger la costa libia junto a la gente que vive de ella.",
+      fr: "Une initiative que j'ai fondée en janvier 2026 pour protéger la côte libyenne avec celles et ceux qui en vivent.",
+    },
+  },
+  projects: {
+    nav: { en: "Side projects", es: "Otros proyectos", fr: "Autres projets" },
+    title: { en: "Some side projects", es: "Algunos proyectos paralelos", fr: "Quelques projets parallèles" },
+    intro: {
+      en: "Three digital tools I build next to my field work. All three are online.",
+      es: "Tres herramientas digitales que desarrollo junto a mi trabajo de campo. Las tres están en línea.",
+      fr: "Trois outils numériques que je développe en parallèle du travail de terrain. Tous les trois sont en ligne.",
+    },
+  },
+  experience: {
+    nav: { en: "Experience", es: "Experiencia", fr: "Expérience" },
+    title: { en: "Work experience", es: "Experiencia profesional", fr: "Expérience professionnelle" },
+    intro: {
+      en: "Project coordination, community leadership and more than eight years of professional documentation.",
+      es: "Coordinación de proyectos, liderazgo comunitario y más de ocho años de documentación profesional.",
+      fr: "Coordination de projets, engagement citoyen et plus de huit ans de documentation professionnelle.",
+    },
+  },
+  education: {
+    nav: { en: "Education", es: "Formación", fr: "Formation" },
+    title: { en: "Education and training", es: "Estudios y formación", fr: "Études et formation" },
+    intro: {
+      en: "Marine science at the University of Tripoli, and the courses that support my work.",
+      es: "Ciencias marinas en la Universidad de Trípoli y los cursos que respaldan mi trabajo.",
+      fr: "Sciences de la mer à l'Université de Tripoli, et les formations qui appuient mon travail.",
+    },
+  },
+};
+
+export const links = {
+  email: "islamhamdan51@gmail.com",
+  linkedin: "https://www.linkedin.com/in/islam-hamdan/",
+  whatsapp: "https://wa.me/218914061363",
+  gharsa: "https://gharsa.ly/",
+  cv: "/cv/Islam_Hamdan_CV.pdf",
+};
+
+export const ui = {
+  skip: { en: "Skip to content", es: "Ir al contenido", fr: "Aller au contenu" },
+  menu: { en: "Menu", es: "Menú", fr: "Menu" },
+  close: { en: "Close", es: "Cerrar", fr: "Fermer" },
+  language: { en: "Language", es: "Idioma", fr: "Langue" },
+  cv: { en: "Download CV", es: "Descargar CV (en inglés)", fr: "Télécharger le CV (en anglais)" },
+  visit: { en: "Visit the site", es: "Visitar el sitio", fr: "Visiter le site" },
+  prev: { en: "Previous", es: "Anterior", fr: "Précédente" },
+  next: { en: "Next", es: "Siguiente", fr: "Suivante" },
+  nextPage: { en: "Next page", es: "Página siguiente", fr: "Page suivante" },
+  onPage: { en: "On this page", es: "En esta página", fr: "Sur cette page" },
+  photo: { en: "Photo from the field", es: "Foto sobre el terreno", fr: "Photo de terrain" },
+};
+
+/* ---------- home ---------- */
+export const home = {
+  lead: {
+    en: "I run environmental projects on the ground and build digital tools that make people's work easier.",
+    es: "Dirijo proyectos ambientales sobre el terreno y creo herramientas digitales que facilitan el trabajo de la gente.",
+    fr: "Je mène des projets environnementaux sur le terrain et je crée des outils numériques qui facilitent le travail des gens.",
+  },
+  now: {
+    en: "Project Officer, Gharsa, at Rehla for Sustainable Development. Tripoli, Libya",
+    es: "Responsable del proyecto Gharsa en Rehla for Sustainable Development. Trípoli, Libia",
+    fr: "Chargé du projet Gharsa chez Rehla for Sustainable Development. Tripoli, Libye",
+  },
+  cta: { en: "See my work", es: "Ver mi trabajo", fr: "Voir mon travail" },
+  portrait: { en: "Islam Hamdan in a Rehla field vest", es: "Islam Hamdan con el chaleco de campo de Rehla", fr: "Islam Hamdan en gilet de terrain Rehla" },
+  doTitle: { en: "What I do", es: "Qué hago", fr: "Ce que je fais" },
+  does: [
+    {
+      photo: "ghat-lead",
+      title: { en: "I lead teams in the field", es: "Dirijo equipos sobre el terreno", fr: "Je dirige des équipes sur le terrain" },
+      text: { en: "I supervised more than 60 volunteers in Gharsa's first season and led its official mission to southern Libya.", es: "Supervisé a más de 60 voluntarios en la primera temporada de Gharsa y dirigí su misión oficial al sur de Libia.", fr: "J'ai encadré plus de 60 bénévoles pendant la première saison de Gharsa et dirigé sa mission officielle dans le sud de la Libye." },
+    },
+    {
+      photo: "office",
+      title: { en: "I coordinate with institutions", es: "Coordino con las instituciones", fr: "Je coordonne avec les institutions" },
+      text: { en: "Municipalities, schools and partners: I agree the plan with them before the team arrives. Here, at Al-Barkat municipality.", es: "Municipios, escuelas y socios: acuerdo el plan con ellos antes de que llegue el equipo. Aquí, en el municipio de Al-Barkat.", fr: "Municipalités, écoles et partenaires : je fixe le plan avec eux avant l'arrivée de l'équipe. Ici, à la municipalité d'Al-Barkat." },
+    },
+    {
+      photo: "register",
+      title: { en: "I document the results", es: "Documento los resultados", fr: "Je documente les résultats" },
+      text: { en: "More than eight years of professional writing and documentation stand behind every record and report.", es: "Más de ocho años de redacción y documentación profesional respaldan cada registro y cada informe.", fr: "Plus de huit ans de rédaction et de documentation professionnelles se trouvent derrière chaque registre et chaque rapport." },
+    },
+  ] as { photo: SitePhoto; title: T; text: T }[],
+  exploreTitle: { en: "Where to go next", es: "Por dónde seguir", fr: "Où aller ensuite" },
+};
+
+/* ---------- Gharsa ---------- */
+export const gharsa = {
+  season: {
+    id: "season-one",
+    title: { en: "Season one", es: "Primera temporada", fr: "Première saison" },
+    text: {
+      en: "Every mark below is a tree that was planted. There are 4,589 of them.",
+      es: "Cada marca de abajo es un árbol plantado. Son 4.589.",
+      fr: "Chaque marque ci-dessous est un arbre planté. Il y en a 4 589.",
+    },
+  },
+  link: { en: "Gharsa website", es: "Sitio web de Gharsa", fr: "Site de Gharsa" },
+  count: 4589,
+  countLabel: { en: "trees planted", es: "árboles plantados", fr: "arbres plantés" },
+  stats: [
+    { n: 11, plus: false, label: { en: "Libyan municipalities", es: "municipios libios", fr: "municipalités libyennes" } },
+    { n: 1508, plus: false, label: { en: "students in awareness sessions", es: "estudiantes en sesiones de sensibilización", fr: "élèves aux séances de sensibilisation" } },
+    { n: 60, plus: true, label: { en: "volunteers I supervised", es: "voluntarios a mi cargo", fr: "bénévoles que j'ai encadrés" } },
+    { n: 100, plus: true, label: { en: "verified volunteer hours", es: "horas de voluntariado verificadas", fr: "heures de bénévolat vérifiées" } },
+  ],
+  south: {
+    id: "southern-mission",
+    title: { en: "The southern mission", es: "La misión al sur", fr: "La mission dans le sud" },
+    text: {
+      en: "From 26 November to 7 December 2026 I led Gharsa's official field mission to Libya's far southwest.",
+      es: "Del 26 de noviembre al 7 de diciembre de 2026 dirigí la misión oficial de Gharsa al extremo suroeste de Libia.",
+      fr: "Du 26 novembre au 7 décembre 2026, j'ai dirigé la mission officielle de Gharsa dans l'extrême sud-ouest de la Libye.",
+    },
+    photo: { en: "Islam at the planting site near the dunes of Ghat", es: "Islam en la zona de plantación junto a las dunas de Ghat", fr: "Islam sur le site de plantation près des dunes de Ghat" },
+  },
+  field: { id: "in-the-field", title: { en: "In the field", es: "Sobre el terreno", fr: "Sur le terrain" } },
+};
+
+export const stops: { photo: SitePhoto; place: T; text: T }[] = [
+  {
+    photo: "wall",
+    place: { en: "Al-Awaynat", es: "Al-Awaynat", fr: "Al-Awaynat" },
+    text: { en: "The first stop. The wall reads “Al-Awaynat brings all Libyans together”.", es: "La primera parada. En el muro se lee: «Al-Awaynat une a todos los libios».", fr: "La première étape. Sur le mur : « Al-Awaynat réunit tous les Libyens »." },
+  },
+  {
+    photo: "falcon",
+    place: { en: "Tahala", es: "Tahala", fr: "Tahala" },
+    text: { en: "A pause with a local falcon between two rounds of planting.", es: "Una pausa con un halcón local entre dos rondas de plantación.", fr: "Une pause avec un faucon local entre deux séries de plantations." },
+  },
+  {
+    photo: "barkat-planting",
+    place: { en: "Al-Barkat", es: "Al-Barkat", fr: "Al-Barkat" },
+    text: { en: "Planting beside the town's water tower.", es: "Plantación junto al depósito de agua del pueblo.", fr: "Plantation près du château d'eau de la ville." },
+  },
+  {
+    photo: "planting",
+    place: { en: "Ghat, planting", es: "Ghat, plantación", fr: "Ghat, plantation" },
+    text: { en: "A seedling, a hole, an irrigation line. Every row starts like this.", es: "Un plantón, un hoyo, una línea de riego. Así empieza cada hilera.", fr: "Un plant, un trou, une ligne d'irrigation. Chaque rangée commence ainsi." },
+  },
+  {
+    photo: "circle",
+    place: { en: "Ghat, awareness day", es: "Ghat, jornada educativa", fr: "Ghat, journée de sensibilisation" },
+    text: { en: "Environmental awareness circles with school students.", es: "Círculos de sensibilización ambiental con estudiantes.", fr: "Des cercles de sensibilisation à l'environnement avec des élèves." },
+  },
+];
+
+/* ---------- Blue Horizon ---------- */
+export const blue = {
+  id: "how-it-works",
+  title: { en: "How it works", es: "Cómo funciona", fr: "Comment ça marche" },
+  items: [
+    {
+      title: { en: "Volunteers clean the shore", es: "Voluntarios que limpian la costa", fr: "Des bénévoles nettoient le rivage" },
+      text: { en: "Coastal campaigns that remove waste and bring people back to the sea.", es: "Campañas costeras que retiran residuos y acercan a la gente al mar.", fr: "Des campagnes côtières qui retirent les déchets et rapprochent les gens de la mer." },
+    },
+    {
+      title: { en: "Freedivers see what others don't", es: "Apneístas que ven lo que otros no ven", fr: "Des apnéistes voient ce que les autres ne voient pas" },
+      text: { en: "I have been part of the freediving community since 2021. Its members share what they observe underwater.", es: "Formo parte de la comunidad de apnea desde 2021. Sus miembros comparten lo que observan bajo el agua.", fr: "Je fais partie de la communauté d'apnée depuis 2021. Ses membres partagent ce qu'ils observent sous l'eau." },
+    },
+    {
+      title: { en: "Fishermen are partners", es: "Pescadores como socios", fr: "Les pêcheurs sont des partenaires" },
+      text: { en: "Direct work with fishing communities, so conservation fits their daily life.", es: "Trabajo directo con comunidades pesqueras para que la conservación encaje en su día a día.", fr: "Un travail direct avec les communautés de pêcheurs, pour que la conservation s'accorde à leur quotidien." },
+    },
+  ] as { title: T; text: T }[],
+};
+
+/* ---------- side projects ---------- */
+export const projects: { id: string; photo: SitePhoto; url: string; tint: string; name: string; role: T; text: T; points: T[] }[] = [
+  {
+    id: "manarah",
+    photo: "app-manarah",
+    url: "https://halaqa-system.vercel.app/ar",
+    tint: "#d9efe2",
+    name: "Manarah",
+    role: { en: "Founder and product lead", es: "Fundador y responsable de producto", fr: "Fondateur et responsable produit" },
+    text: { en: "A platform that runs Quran study circles in place of paper registers.", es: "Una plataforma que gestiona círculos de estudio del Corán en lugar de registros en papel.", fr: "Une plateforme qui gère les cercles d'étude du Coran à la place des registres papier." },
+    points: [
+      { en: "Attendance by scanning student cards", es: "Asistencia escaneando la tarjeta del alumno", fr: "Présence par scan de la carte de l'élève" },
+      { en: "Recitation and grade tracking", es: "Seguimiento de la recitación y las notas", fr: "Suivi de la récitation et des notes" },
+      { en: "An honour board for the mosque screen", es: "Un cuadro de honor para la pantalla de la mezquita", fr: "Un tableau d'honneur pour l'écran de la mosquée" },
+    ],
+  },
+  {
+    id: "spark",
+    photo: "app-spark",
+    url: "https://spark-gamma-beige.vercel.app",
+    tint: "#cfe3fa",
+    name: "SPARK",
+    role: { en: "Concept and development", es: "Concepto y desarrollo", fr: "Conception et développement" },
+    text: { en: "Describe your group and how much time you have, and get an interactive session to lead step by step.", es: "Describe tu grupo y el tiempo que tienes, y obtén una sesión interactiva para dirigir paso a paso.", fr: "Décrivez votre groupe et le temps dont vous disposez, et obtenez une séance interactive à animer pas à pas." },
+    points: [
+      { en: "A timed plan from a single sentence", es: "Un plan con tiempos a partir de una sola frase", fr: "Un plan minuté à partir d'une seule phrase" },
+      { en: "A quick rescue activity when energy drops", es: "Una actividad de rescate cuando baja la energía", fr: "Une activité de secours quand l'énergie retombe" },
+      { en: "Full sessions without phones", es: "Sesiones completas sin teléfonos", fr: "Des séances complètes sans téléphone" },
+    ],
+  },
+  {
+    id: "athar",
+    photo: "app-athar",
+    url: "https://a-th-r-athar.vercel.app",
+    tint: "#f3dcc0",
+    name: "Athar",
+    role: { en: "Concept and development", es: "Concepto y desarrollo", fr: "Conception et développement" },
+    text: { en: "An audio and photo archive of Gharsa's songs and its volunteers.", es: "Un archivo sonoro y fotográfico de las canciones de Gharsa y sus voluntarios.", fr: "Une archive sonore et photographique des chants de Gharsa et de ses bénévoles." },
+    points: [
+      { en: "The Gharsa song album", es: "El álbum de canciones de Gharsa", fr: "L'album des chants de Gharsa" },
+      { en: "Lyrics to learn by heart", es: "Letras para aprender de memoria", fr: "Les paroles à apprendre par cœur" },
+      { en: "A field photo archive", es: "Un archivo de fotos de campo", fr: "Une archive de photos de terrain" },
+    ],
+  },
+];
+
+/* ---------- experience ---------- */
+type Job = { when: T; role: T; org: T; text: T; award?: T };
+export const jobs: { id: string; title: T; items: Job[] }[] = [
+  {
+    id: "projects-and-field",
+    title: { en: "Projects and field", es: "Proyectos y terreno", fr: "Projets et terrain" },
+    items: [
+      {
+        when: { en: "July 2026 to now", es: "Julio de 2026 hasta hoy", fr: "Juillet 2026 à aujourd'hui" },
+        role: { en: "Project Officer, Gharsa", es: "Responsable de proyecto, Gharsa", fr: "Chargé de projet, Gharsa" },
+        org: { en: "Rehla for Sustainable Development", es: "Rehla for Sustainable Development", fr: "Rehla for Sustainable Development" },
+        text: { en: "I plan the fieldwork, coordinate with municipalities, partners and volunteers, and write the project's reports. I led the southern mission at the end of 2026.", es: "Planifico el trabajo de campo, coordino con municipios, socios y voluntarios, y redacto los informes del proyecto. Dirigí la misión al sur a finales de 2026.", fr: "Je planifie le travail de terrain, je coordonne avec les municipalités, les partenaires et les bénévoles, et je rédige les rapports du projet. J'ai dirigé la mission dans le sud fin 2026." },
+      },
+      {
+        when: { en: "January 2026 to now", es: "Enero de 2026 hasta hoy", fr: "Janvier 2026 à aujourd'hui" },
+        role: { en: "Founder, Blue Horizon", es: "Fundador, Blue Horizon", fr: "Fondateur, Blue Horizon" },
+        org: { en: "Marine sustainability initiative", es: "Iniciativa de sostenibilidad marina", fr: "Initiative pour la durabilité marine" },
+        text: { en: "Coastal campaigns with volunteers and freedivers, and direct partnerships with fishermen.", es: "Campañas costeras con voluntarios y apneístas, y alianzas directas con pescadores.", fr: "Des campagnes côtières avec bénévoles et apnéistes, et des partenariats directs avec les pêcheurs." },
+      },
+      {
+        when: { en: "November 2025 to July 2026", es: "Noviembre de 2025 a julio de 2026", fr: "Novembre 2025 à juillet 2026" },
+        role: { en: "Team supervisor and volunteer, Gharsa", es: "Supervisor de equipo y voluntario, Gharsa", fr: "Superviseur d'équipe et bénévole, Gharsa" },
+        org: { en: "Rehla for Sustainable Development", es: "Rehla for Sustainable Development", fr: "Rehla for Sustainable Development" },
+        text: { en: "I supervised more than 60 volunteers across 11 municipalities.", es: "Supervisé a más de 60 voluntarios en 11 municipios.", fr: "J'ai encadré plus de 60 bénévoles dans 11 municipalités." },
+        award: { en: "Outstanding Volunteer Award, first place", es: "Premio al Voluntario Destacado, primer puesto", fr: "Prix du bénévole exceptionnel, première place" },
+      },
+    ],
+  },
+  {
+    id: "community",
+    title: { en: "Community", es: "Comunidad", fr: "Engagement citoyen" },
+    items: [
+      {
+        when: { en: "2026", es: "2026", fr: "2026" },
+        role: { en: "Youth representative, Al-Mansoura", es: "Representante juvenil, Al-Mansoura", fr: "Représentant de la jeunesse, Al-Mansoura" },
+        org: { en: "Local Youth Council, Tripoli Center Municipality", es: "Consejo Local de la Juventud, municipio de Trípoli Centro", fr: "Conseil local de la jeunesse, municipalité de Tripoli-Centre" },
+        text: { en: "I represented the district at the Local Leadership Youth Camp.", es: "Representé al distrito en el campamento juvenil de liderazgo local.", fr: "J'ai représenté le quartier au camp de jeunes sur le leadership local." },
+      },
+    ],
+  },
+  {
+    id: "writing",
+    title: { en: "Writing and documentation", es: "Redacción y documentación", fr: "Rédaction et documentation" },
+    items: [
+      {
+        when: { en: "October 2023 to now", es: "Octubre de 2023 hasta hoy", fr: "Octobre 2023 à aujourd'hui" },
+        role: { en: "Freelance documentation and project coordinator", es: "Coordinador independiente de documentación y proyectos", fr: "Coordinateur indépendant de documentation et de projets" },
+        org: { en: "Self-employed", es: "Por cuenta propia", fr: "À mon compte" },
+        text: { en: "Reports and documents for academic, administrative and professional clients, from scoping to delivery.", es: "Informes y documentos para clientes académicos, administrativos y profesionales, desde la definición hasta la entrega.", fr: "Rapports et documents pour des clients universitaires, administratifs et professionnels, du cadrage à la livraison." },
+      },
+      {
+        when: { en: "2015 to September 2023", es: "2015 a septiembre de 2023", fr: "2015 à septembre 2023" },
+        role: { en: "Writing and documentation specialist", es: "Especialista en redacción y documentación", fr: "Spécialiste en rédaction et documentation" },
+        org: { en: "Awraq Center, Alam Al-Tasweer, Friends Center, Al-Bidaya", es: "Awraq Center, Alam Al-Tasweer, Friends Center, Al-Bidaya", fr: "Awraq Center, Alam Al-Tasweer, Friends Center, Al-Bidaya" },
+        text: { en: "Reports and institutional documents across four organisations.", es: "Informes y documentos institucionales en cuatro organizaciones.", fr: "Rapports et documents institutionnels dans quatre organisations." },
+      },
+    ],
+  },
+];
+
+/* ---------- education ---------- */
+export const study: { id: string; title: T; rows: { when: T; what: T; note?: T }[] }[] = [
+  {
+    id: "degrees",
+    title: { en: "Degrees", es: "Estudios universitarios", fr: "Diplômes" },
+    rows: [
+      { when: { en: "March 2025 to now", es: "Marzo de 2025 hasta hoy", fr: "Mars 2025 à aujourd'hui" }, what: { en: "MSc in marine science", es: "Máster en ciencias marinas", fr: "Master en sciences de la mer" }, note: { en: "University of Tripoli, in progress", es: "Universidad de Trípoli, en curso", fr: "Université de Tripoli, en cours" } },
+      {
+        when: { en: "November 2024", es: "Noviembre de 2024", fr: "Novembre 2024" },
+        what: { en: "BSc in zoology, marine science track", es: "Grado en zoología, especialidad en ciencias marinas", fr: "Licence en zoologie, parcours sciences de la mer" },
+        note: { en: "University of Tripoli. Final project: the diversity of marine species in local fish markets as an indicator of fish stocks.", es: "Universidad de Trípoli. Proyecto final: la diversidad de especies marinas en los mercados locales como indicador de las poblaciones de peces.", fr: "Université de Tripoli. Projet de fin d'études : la diversité des espèces marines sur les marchés locaux comme indicateur des stocks de poissons." },
+      },
+    ],
+  },
+  {
+    id: "training",
+    title: { en: "Training", es: "Cursos", fr: "Formations" },
+    rows: [
+      { when: { en: "February 2026", es: "Febrero de 2026", fr: "Février 2026" }, what: { en: "Leadership skills in the work environment", es: "Habilidades de liderazgo en el entorno laboral", fr: "Compétences de leadership en milieu professionnel" } },
+      { when: { en: "February 2026", es: "Febrero de 2026", fr: "Février 2026" }, what: { en: "Risk management and debate skills", es: "Gestión de riesgos y habilidades de debate", fr: "Gestion des risques et techniques de débat" } },
+      { when: { en: "January 2026", es: "Enero de 2026", fr: "Janvier 2026" }, what: { en: "Critical thinking and problem solving", es: "Pensamiento crítico y resolución de problemas", fr: "Pensée critique et résolution de problèmes" } },
+      { when: { en: "January 2026", es: "Enero de 2026", fr: "Janvier 2026" }, what: { en: "3ZERO programme, zero carbon and sustainability", es: "Programa 3ZERO, carbono cero y sostenibilidad", fr: "Programme 3ZERO, zéro carbone et durabilité" } },
+      { when: { en: "November 2025", es: "Noviembre de 2025", fr: "Novembre 2025" }, what: { en: "Radiation protection and measurement", es: "Protección radiológica y medición de la radiación", fr: "Radioprotection et mesure des rayonnements" } },
+    ],
+  },
+  {
+    id: "languages",
+    title: { en: "Languages", es: "Idiomas", fr: "Langues" },
+    rows: [
+      { when: { en: "Native", es: "Lengua materna", fr: "Langue maternelle" }, what: { en: "Arabic", es: "Árabe", fr: "Arabe" } },
+      { when: { en: "Professional working level", es: "Nivel profesional", fr: "Niveau professionnel" }, what: { en: "English", es: "Inglés", fr: "Anglais" } },
+      { when: { en: "Elementary", es: "Nivel básico", fr: "Niveau élémentaire" }, what: { en: "French", es: "Francés", fr: "Français" } },
+    ],
+  },
+];
+export const certificate: T = {
+  en: "Receiving the certificate for the critical thinking and problem-solving training",
+  es: "Entrega del certificado del curso de pensamiento crítico y resolución de problemas",
+  fr: "Remise du certificat de la formation à la pensée critique et à la résolution de problèmes",
+};
+
+export const contact = {
+  title: { en: "Contact", es: "Contacto", fr: "Contact" },
+  body: { en: "For environmental partnerships, marine work or a digital project.", es: "Para alianzas ambientales, trabajo marino o un proyecto digital.", fr: "Pour un partenariat environnemental, un travail en mer ou un projet numérique." },
+  email: { en: "Email", es: "Correo", fr: "E-mail" },
+};
+
+/** Thousands separator per language: 4,589 / 4.589 / 4 589 */
+export const num = (n: number, lang: Lang) => String(n).replace(/\B(?=(\d{3})+$)/g, { en: ",", es: ".", fr: "\u202f" }[lang]);

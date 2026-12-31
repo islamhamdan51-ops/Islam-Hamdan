@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/photos.mjs && next dev",
+    "build": "node scripts/photos.mjs && next build",
+    "photos": "node scripts/photos.mjs",
+    "typecheck": "tsc --noEmit",
     "start": "next start",
     "lint": "next lint"
   },
@@ -22,9 +24,10 @@
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "autoprefixer": "^10.4.20",
+    "heic-convert": "^2.1.0",
     "postcss": "^8.5.2",
+    "sharp": "^0.35.5",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3"
   }
 }
-

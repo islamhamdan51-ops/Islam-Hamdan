@@ -1,0 +1,20 @@
+{
+  "site": {
+    "portrait": { "crop": [0.225, 0.13, 0.29, 0.6] },
+    "desert": { "balance": [1.06, 1.14, 0.95], "focus": "90% 50%" },
+    "register": { "balance": [1.04, 1.13, 0.94], "focus": "85% 50%" },
+    "wall": { "balance": [1, 1.11, 0.9], "focus": "30% 50%" },
+    "award": { "balance": [1, 1.04, 0.97] },
+    "planting": { "focus": "70% 50%" },
+    "falcon": { "focus": "75% 40%" },
+    "ghat-lead": { "focus": "45% 30%" }
+  },
+  "gallery": {
+    "akakus-team": { "order": 1, "en": "Leading the southern mission team, December 2026", "es": "Al frente del equipo de la misión al sur, diciembre de 2026", "fr": "À la tête de l'équipe de la mission dans le sud, décembre 2026" },
+    "barkat-walk": { "order": 2, "en": "Inspecting a planting site in Al-Barkat", "es": "Inspección de una zona de plantación en Al-Barkat", "fr": "Inspection d'un site de plantation à Al-Barkat" },
+    "notes": { "order": 3, "balance": [0.99, 1.09, 0.93], "en": "Checking planting records on site", "es": "Revisión de los registros de plantación sobre el terreno", "fr": "Vérification des registres de plantation sur le terrain" },
+    "fixing-sign": { "order": 4, "balance": [0.98, 1.08, 0.93], "en": "Assembling the project sign in Ghat", "es": "Montaje del cartel del proyecto en Ghat", "fr": "Montage du panneau du projet à Ghat" },
+    "guests": { "order": 5, "en": "Meeting the community in Ghat", "es": "Encuentro con la comunidad de Ghat", "fr": "Rencontre avec la communauté de Ghat" },
+    "youth-day": { "order": 6, "en": "Representing Rehla on International Youth Day, 2026", "es": "En representación de Rehla en el Día Internacional de la Juventud, 2026", "fr": "Représentation de Rehla à la Journée internationale de la jeunesse, 2026" }
+  }
+}

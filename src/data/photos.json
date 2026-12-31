@@ -1,0 +1,324 @@
+{
+ "site": {
+  "app-athar": {
+   "id": "app-athar",
+   "file": "app-athar-8991035a",
+   "w": 1920,
+   "h": 1200,
+   "widths": [
+    480,
+    960,
+    1600,
+    1920
+   ],
+   "tone": "rgb(248 248 248)"
+  },
+  "app-manarah": {
+   "id": "app-manarah",
+   "file": "app-manarah-3697e791",
+   "w": 1920,
+   "h": 1200,
+   "widths": [
+    480,
+    960,
+    1600,
+    1920
+   ],
+   "tone": "rgb(248 248 248)"
+  },
+  "app-spark": {
+   "id": "app-spark",
+   "file": "app-spark-8d68b8f3",
+   "w": 1920,
+   "h": 1200,
+   "widths": [
+    480,
+    960,
+    1600,
+    1920
+   ],
+   "tone": "rgb(248 248 248)"
+  },
+  "award": {
+   "id": "award",
+   "file": "award-0fbb196c",
+   "w": 1280,
+   "h": 720,
+   "widths": [
+    480,
+    960,
+    1280
+   ],
+   "tone": "rgb(200 200 216)"
+  },
+  "barkat-planting": {
+   "id": "barkat-planting",
+   "file": "barkat-planting-87083922",
+   "w": 4032,
+   "h": 3024,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(104 136 248)"
+  },
+  "certificate": {
+   "id": "certificate",
+   "file": "certificate-03028636",
+   "w": 1028,
+   "h": 607,
+   "widths": [
+    480,
+    960,
+    1028
+   ],
+   "tone": "rgb(152 152 152)"
+  },
+  "circle": {
+   "id": "circle",
+   "file": "circle-9313aa4f",
+   "w": 4032,
+   "h": 3024,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(200 216 232)"
+  },
+  "desert": {
+   "id": "desert",
+   "file": "desert-122313eb",
+   "w": 6000,
+   "h": 4000,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(136 72 56)",
+   "focus": "90% 50%"
+  },
+  "dusk": {
+   "id": "dusk",
+   "file": "dusk-3a512b4e",
+   "w": 1280,
+   "h": 721,
+   "widths": [
+    480,
+    960,
+    1280
+   ],
+   "tone": "rgb(120 104 136)"
+  },
+  "falcon": {
+   "id": "falcon",
+   "file": "falcon-51752a76",
+   "w": 5712,
+   "h": 4284,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(88 104 232)",
+   "focus": "75% 40%"
+  },
+  "ghat-lead": {
+   "id": "ghat-lead",
+   "file": "ghat-lead-ee56daac",
+   "w": 4032,
+   "h": 3024,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(232 232 216)",
+   "focus": "45% 30%"
+  },
+  "office": {
+   "id": "office",
+   "file": "office-bad91600",
+   "w": 8064,
+   "h": 6048,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(216 232 248)"
+  },
+  "planting": {
+   "id": "planting",
+   "file": "planting-a4d0d2f0",
+   "w": 5712,
+   "h": 4284,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(248 184 120)",
+   "focus": "70% 50%"
+  },
+  "portrait": {
+   "id": "portrait",
+   "file": "portrait-85c2ca96",
+   "w": 1656,
+   "h": 2570,
+   "widths": [
+    480,
+    960,
+    1600,
+    1656
+   ],
+   "tone": "rgb(216 200 184)"
+  },
+  "register": {
+   "id": "register",
+   "file": "register-0da67945",
+   "w": 6000,
+   "h": 4000,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(200 200 248)",
+   "focus": "85% 50%"
+  },
+  "speaking": {
+   "id": "speaking",
+   "file": "speaking-21d3583c",
+   "w": 1080,
+   "h": 719,
+   "widths": [
+    480,
+    960,
+    1080
+   ],
+   "tone": "rgb(248 248 248)"
+  },
+  "wall": {
+   "id": "wall",
+   "file": "wall-5af2dd68",
+   "w": 6000,
+   "h": 4000,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(168 152 200)",
+   "focus": "30% 50%"
+  }
+ },
+ "gallery": [
+  {
+   "id": "g-akakus-team",
+   "file": "g-akakus-team-197884e2",
+   "w": 5712,
+   "h": 4284,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(232 168 136)",
+   "en": "Leading the southern mission team, December 2026",
+   "es": "Al frente del equipo de la misión al sur, diciembre de 2026",
+   "fr": "À la tête de l'équipe de la mission dans le sud, décembre 2026"
+  },
+  {
+   "id": "g-barkat-walk",
+   "file": "g-barkat-walk-685864f4",
+   "w": 5712,
+   "h": 4284,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(88 120 248)",
+   "en": "Inspecting a planting site in Al-Barkat",
+   "es": "Inspección de una zona de plantación en Al-Barkat",
+   "fr": "Inspection d'un site de plantation à Al-Barkat"
+  },
+  {
+   "id": "g-notes",
+   "file": "g-notes-def6eec7",
+   "w": 6000,
+   "h": 4000,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(200 152 168)",
+   "en": "Checking planting records on site",
+   "es": "Revisión de los registros de plantación sobre el terreno",
+   "fr": "Vérification des registres de plantation sur le terrain"
+  },
+  {
+   "id": "g-fixing-sign",
+   "file": "g-fixing-sign-2e8a99d5",
+   "w": 6000,
+   "h": 4000,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(232 168 168)",
+   "en": "Assembling the project sign in Ghat",
+   "es": "Montaje del cartel del proyecto en Ghat",
+   "fr": "Montage du panneau du projet à Ghat"
+  },
+  {
+   "id": "g-guests",
+   "file": "g-guests-854775bb",
+   "w": 4000,
+   "h": 2252,
+   "widths": [
+    480,
+    960,
+    1600,
+    2400
+   ],
+   "tone": "rgb(248 248 248)",
+   "en": "Meeting the community in Ghat",
+   "es": "Encuentro con la comunidad de Ghat",
+   "fr": "Rencontre avec la communauté de Ghat"
+  },
+  {
+   "id": "g-youth-day",
+   "file": "g-youth-day-e4b92b3a",
+   "w": 1280,
+   "h": 853,
+   "widths": [
+    480,
+    960,
+    1280
+   ],
+   "tone": "rgb(24 24 24)",
+   "en": "Representing Rehla on International Youth Day, 2026",
+   "es": "En representación de Rehla en el Día Internacional de la Juventud, 2026",
+   "fr": "Représentation de Rehla à la Journée internationale de la jeunesse, 2026"
+  }
+ ]
+}

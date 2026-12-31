@@ -32,3 +32,8 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# photo originals stay local (they carry GPS data); public/photos holds the web versions
+/photos/site/*
+/photos/gallery/*
+!/photos/**/.gitkeep
