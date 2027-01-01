@@ -6,7 +6,7 @@ export type Lang = (typeof langs)[number];
 export type T = Record<Lang, string>;
 export const langNames: T = { en: "English", es: "Español", fr: "Français" };
 
-export const slugs = ["home", "environment", "projects", "experience", "education"] as const;
+export const slugs = ["home", "experience", "environment", "projects", "education"] as const;
 export type PageId = (typeof slugs)[number];
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -97,31 +97,55 @@ export const home = {
     es: "Dirijo proyectos ambientales sobre el terreno y creo herramientas digitales que facilitan el trabajo de la gente.",
     fr: "Je mène des projets environnementaux sur le terrain et je crée des outils numériques qui facilitent le travail des gens.",
   },
-  now: {
-    en: "Project Officer, Gharsa, at Rehla for Sustainable Development. Tripoli, Libya",
-    es: "Responsable del proyecto Gharsa en Rehla for Sustainable Development. Trípoli, Libia",
-    fr: "Chargé du projet Gharsa chez Rehla for Sustainable Development. Tripoli, Libye",
+  role: { en: "Project Officer, Gharsa", es: "Responsable de proyecto, Gharsa", fr: "Chargé de projet, Gharsa" },
+  place: {
+    en: "Rehla for Sustainable Development, Tripoli, Libya",
+    es: "Rehla for Sustainable Development, Trípoli, Libia",
+    fr: "Rehla for Sustainable Development, Tripoli, Libye",
   },
   cta: { en: "See my work", es: "Ver mi trabajo", fr: "Voir mon travail" },
   portrait: { en: "Islam Hamdan in a navy suit", es: "Islam Hamdan con traje azul marino", fr: "Islam Hamdan en costume bleu marine" },
+  proofTitle: { en: "Gharsa in figures", es: "Gharsa en cifras", fr: "Gharsa en chiffres" },
+  proof: [
+    { n: 9020, label: { en: "seedlings planted over two seasons", es: "plantones plantados en dos temporadas", fr: "plants mis en terre en deux saisons" } },
+    { n: 11, label: { en: "municipalities in season one", es: "municipios en la primera temporada", fr: "municipalités pendant la première saison" } },
+    { n: 60, plus: true, label: { en: "volunteers supervised in season one", es: "voluntarios supervisados en la primera temporada", fr: "bénévoles encadrés pendant la première saison" } },
+    { n: 1508, label: { en: "students in season one", es: "estudiantes en la primera temporada", fr: "élèves pendant la première saison" } },
+  ] as { n: number; plus?: boolean; label: T }[],
+  mission: {
+    text: {
+      en: "I planned and led one mission to four communities in Libya's far southwest. Our team of 17 planted 4,417 seedlings in season two.",
+      es: "Planifiqué y dirigí una sola misión a cuatro comunidades del extremo suroeste de Libia. Nuestro equipo de 17 personas plantó 4.417 plantones en la segunda temporada.",
+      fr: "J'ai planifié et dirigé une seule mission vers quatre communautés de l'extrême sud-ouest de la Libye. Notre équipe de 17 personnes a mis en terre 4 417 plants pendant la deuxième saison.",
+    },
+    link: { en: "Read the case study", es: "Leer el caso", fr: "Lire l'étude de cas" },
+  },
+  educationDoor: {
+    en: "Marine science at the University of Tripoli, including my current research on two sea bream species.",
+    es: "Ciencias marinas en la Universidad de Trípoli, incluida mi investigación actual sobre dos especies de espáridos.",
+    fr: "Sciences de la mer à l'Université de Tripoli, dont ma recherche actuelle sur deux espèces de sparidés.",
+  },
   doTitle: { en: "What I do", es: "Qué hago", fr: "Ce que je fais" },
   does: [
     {
       photo: "ghat-lead",
+      alt: { en: "Islam Hamdan directing volunteers during an awareness day in Ghat, with students seated behind them", es: "Islam Hamdan da indicaciones a los voluntarios durante una jornada educativa en Ghat, con estudiantes sentados detrás", fr: "Islam Hamdan donne des consignes aux bénévoles lors d'une journée de sensibilisation à Ghat, des élèves assis derrière eux" },
       title: { en: "I lead teams in the field", es: "Dirijo equipos sobre el terreno", fr: "Je dirige des équipes sur le terrain" },
       text: { en: "I supervised more than 60 volunteers in Gharsa's first season and led its official mission to southern Libya.", es: "Supervisé a más de 60 voluntarios en la primera temporada de Gharsa y dirigí su misión oficial al sur de Libia.", fr: "J'ai encadré plus de 60 bénévoles pendant la première saison de Gharsa et dirigé sa mission officielle dans le sud de la Libye." },
     },
     {
       photo: "office",
+      alt: { en: "Islam Hamdan in a meeting with two officials at Al-Barkat municipality", es: "Islam Hamdan reunido con dos responsables en el municipio de Al-Barkat", fr: "Islam Hamdan en réunion avec deux responsables à la municipalité d'Al-Barkat" },
       title: { en: "I coordinate with institutions", es: "Coordino con las instituciones", fr: "Je coordonne avec les institutions" },
       text: { en: "Municipalities, schools and partners: I agree the plan with them before the team arrives. Here, at Al-Barkat municipality.", es: "Municipios, escuelas y socios: acuerdo el plan con ellos antes de que llegue el equipo. Aquí, en el municipio de Al-Barkat.", fr: "Municipalités, écoles et partenaires : je fixe le plan avec eux avant l'arrivée de l'équipe. Ici, à la municipalité d'Al-Barkat." },
     },
     {
       photo: "register",
+      alt: { en: "Islam Hamdan and a colleague checking notes together at a desert planting site", es: "Islam Hamdan y un compañero revisan notas en una zona de plantación en el desierto", fr: "Islam Hamdan et un collègue vérifient des notes sur un site de plantation dans le désert" },
       title: { en: "I document the results", es: "Documento los resultados", fr: "Je documente les résultats" },
       text: { en: "More than eight years of professional writing and documentation stand behind every record and report.", es: "Más de ocho años de redacción y documentación profesional respaldan cada registro y cada informe.", fr: "Plus de huit ans de rédaction et de documentation professionnelles se trouvent derrière chaque registre et chaque rapport." },
     },
-  ] as { photo: SitePhoto; title: T; text: T }[],
+  ] as { photo: SitePhoto; alt: T; title: T; text: T }[],
   exploreTitle: { en: "Where to go next", es: "Por dónde seguir", fr: "Où aller ensuite" },
 };
 
@@ -155,7 +179,7 @@ export const gharsa = {
   ],
   south: {
     id: "southern-mission",
-    title: { en: "The southern mission", es: "La misión al sur", fr: "La mission dans le sud" },
+    title: { en: "Gharsa's southern mission", es: "La misión de Gharsa al sur", fr: "La mission de Gharsa dans le sud" },
     text: {
       en: "From 26 November to 7 December 2026 I led Gharsa's official field mission to Libya's far southwest.",
       es: "Del 26 de noviembre al 7 de diciembre de 2026 dirigí la misión oficial de Gharsa al extremo suroeste de Libia.",
