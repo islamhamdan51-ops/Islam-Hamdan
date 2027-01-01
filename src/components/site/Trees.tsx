@@ -50,7 +50,7 @@ export function Trees({ count, label }: { count: number; label: string }) {
     const layout = () => {
       cancelAnimationFrame(frame);
       width = box.clientWidth;
-      const gap = width < 600 ? 7 : width < 1000 ? 9 : 11;
+      const gap = width < 600 ? 5 : width < 1000 ? 6.5 : 8;
       const cols = Math.floor(width / gap);
       const rows = Math.ceil(count / cols);
       const ratio = Math.min(2, window.devicePixelRatio || 1);

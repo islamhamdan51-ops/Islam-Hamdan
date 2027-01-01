@@ -37,3 +37,6 @@ yarn-error.log*
 /photos/site/*
 /photos/gallery/*
 !/photos/**/.gitkeep
+
+# internal notes, local only
+/PROJECT_STATUS.md

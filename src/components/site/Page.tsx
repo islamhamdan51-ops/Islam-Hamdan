@@ -86,9 +86,14 @@ function Environment({ lang }: { lang: Lang }) {
         <h2>{season.title[lang]}</h2>
         <p>{season.text[lang]}</p>
         <Trees count={gharsa.count} label={`${num(gharsa.count, lang)} ${gharsa.countLabel[lang]}`} />
+        <p className="total"><b><Count n={gharsa.count} lang={lang} /></b> {gharsa.countLabel[lang]}</p>
+        <h3>{gharsa.firstSeason[lang]}</h3>
         <dl className="stats">
-          <div><dd><Count n={gharsa.count} lang={lang} /></dd><dt>{gharsa.countLabel[lang]}</dt></div>
           {gharsa.stats.map((s) => <div key={s.n}><dd><Count n={s.n} plus={s.plus} lang={lang} /></dd><dt>{s.label[lang]}</dt></div>)}
+        </dl>
+        <h3>{gharsa.secondSeason.title[lang]}</h3>
+        <dl className="stats">
+          <div><dd><Count n={gharsa.secondSeason.n} lang={lang} /></dd><dt>{gharsa.secondSeason.label[lang]}</dt></div>
         </dl>
         <a className="button" href={links.gharsa} {...out}>{gharsa.link[lang]}</a>
       </section>

@@ -137,18 +137,26 @@ export const home = {
 /* ---------- Gharsa ---------- */
 export const gharsa = {
   season: {
-    id: "season-one",
-    title: { en: "Season one", es: "Primera temporada", fr: "Première saison" },
+    id: "results",
+    title: { en: "Results so far", es: "Resultados hasta ahora", fr: "Résultats à ce jour" },
     text: {
-      en: "Every mark below is a tree that was planted. There are 4,589 of them.",
-      es: "Cada marca de abajo es un árbol plantado. Son 4.589.",
-      fr: "Chaque marque ci-dessous est un arbre planté. Il y en a 4 589.",
+      en: "Every mark below is a seedling in the ground, and each one has its own QR code. There are 9,020 of them.",
+      es: "Cada marca de abajo es un plantón ya plantado, y cada uno tiene su propio código QR. Son 9.020.",
+      fr: "Chaque marque ci-dessous est un plant mis en terre, et chacun a son propre code QR. Il y en a 9 020.",
     },
   },
   link: { en: "Gharsa website", es: "Sitio web de Gharsa", fr: "Site de Gharsa" },
-  count: 4589,
-  countLabel: { en: "trees planted", es: "árboles plantados", fr: "arbres plantés" },
+  /** Confirmed 1 January 2027: season one 4,589 + season two 4,431 so far. Update count, secondSeason.n and season.text together. */
+  count: 9020,
+  countLabel: { en: "seedlings planted, each with its own QR code", es: "plantones plantados, cada uno con su código QR", fr: "plants mis en terre, chacun avec son code QR" },
+  secondSeason: {
+    title: { en: "Season two, still under way", es: "Segunda temporada, en curso", fr: "Deuxième saison, en cours" },
+    n: 4431,
+    label: { en: "seedlings planted so far", es: "plantones plantados hasta ahora", fr: "plants mis en terre à ce jour" },
+  },
+  firstSeason: { en: "Season one", es: "Primera temporada", fr: "Première saison" },
   stats: [
+    { n: 4589, plus: false, label: { en: "trees planted", es: "árboles plantados", fr: "arbres plantés" } },
     { n: 11, plus: false, label: { en: "Libyan municipalities", es: "municipios libios", fr: "municipalités libyennes" } },
     { n: 1508, plus: false, label: { en: "students in awareness sessions", es: "estudiantes en sesiones de sensibilización", fr: "élèves aux séances de sensibilisation" } },
     { n: 60, plus: true, label: { en: "volunteers I supervised", es: "voluntarios a mi cargo", fr: "bénévoles que j'ai encadrés" } },
