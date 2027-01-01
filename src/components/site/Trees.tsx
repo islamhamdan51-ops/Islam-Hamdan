@@ -14,10 +14,11 @@ export function Trees({ count, label }: { count: number; label: string }) {
 
     const layout = () => {
       width = box.clientWidth;
-      const gap = width < 600 ? 5 : width < 1000 ? 6.5 : 8;
+      // every screen gets about the same height, half a phone screen, so the marks shrink with the width
+      const gap = Math.sqrt((width * 390) / (count * 1.25));
       const cols = Math.floor(width / gap);
       const rows = Math.ceil(count / cols);
-      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      const ratio = Math.min(3, window.devicePixelRatio || 1);
       const height = rows * gap * 1.25 + 4;
       canvas.width = width * ratio;
       canvas.height = height * ratio;
@@ -32,7 +33,7 @@ export function Trees({ count, label }: { count: number; label: string }) {
         const h = gap * (0.62 + r * 0.38);
         const lean = (r - 0.5) * gap * 0.25;
         ctx.strokeStyle = r > 0.66 ? "#0f5a34" : r > 0.33 ? "#17703f" : "#2a7d2e";
-        ctx.lineWidth = gap * 0.13;
+        ctx.lineWidth = Math.max(0.5, gap * 0.13);
         ctx.beginPath();
         ctx.moveTo(x, y);
         ctx.lineTo(x + lean, y - h);

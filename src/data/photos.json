@@ -87,7 +87,10 @@
     1600,
     2400
    ],
-   "tone": "rgb(200 216 232)"
+   "tone": "rgb(200 216 232)",
+   "en": "Awareness day with school students in Ghat",
+   "es": "Jornada educativa con estudiantes en Ghat",
+   "fr": "Journée de sensibilisation avec des élèves à Ghat"
   },
   "desert": {
    "id": "desert",
@@ -221,7 +224,10 @@
     2400
    ],
    "tone": "rgb(168 152 200)",
-   "focus": "30% 50%"
+   "focus": "30% 50%",
+   "en": "Al-Awaynat. The wall reads “Al-Awaynat brings all Libyans together”",
+   "es": "Al-Awaynat. En el muro se lee: «Al-Awaynat une a todos los libios»",
+   "fr": "Al-Awaynat. Sur le mur : « Al-Awaynat réunit tous les Libyens »"
   }
  },
  "gallery": [

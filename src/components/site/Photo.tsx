@@ -17,10 +17,12 @@ export type PhotoData = {
 
 export const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const gallery = manifest.gallery as PhotoData[];
-/** The team photo opens the southern mission, so the gallery below it leaves it out. */
-export const missionTeam = gallery.find((p) => p.id === "g-akakus-team") ?? gallery[0];
-export const galleryPhotos = gallery.filter((p) => p !== missionTeam);
+const pick = (id: string) => gallery.find((p) => p.id === id) ?? gallery[0];
+/** Two gallery photos have a place of their own, so the field gallery leaves them out. */
+export const missionTeam = pick("g-akakus-team");
+export const youthDay = pick("g-youth-day");
 export const sitePhoto = (name: SitePhoto): PhotoData => manifest.site[name];
+export const galleryPhotos = [...gallery.filter((p) => p !== missionTeam && p !== youthDay), sitePhoto("circle"), sitePhoto("wall")];
 
 const url = (p: PhotoData, w: number) => `${base}/photos/${p.file}-${w}.webp`;
 

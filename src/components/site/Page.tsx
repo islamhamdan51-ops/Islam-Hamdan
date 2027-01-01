@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import { certificate, contact, gharsa, home, href, jobs, links, num, pages, projects, slugs, speaking, stops, study, ui, type Lang, type PageId, type T } from "@/data/site";
+import { certificate, contact, gharsa, gharsaLink, home, href, jobs, links, num, pages, projectLabels, projects, research, slugs, speaking, study, ui, type Lang, type PageId, type T } from "@/data/site";
 import { Gallery } from "./Gallery";
 import { Nav } from "./Nav";
-import { base, missionTeam, Photo, sitePhoto } from "./Photo";
+import { base, missionTeam, Photo, sitePhoto, youthDay } from "./Photo";
 import { Sprout } from "./Sprout";
 import { Trees } from "./Trees";
 
@@ -88,6 +88,41 @@ function Home({ lang }: { lang: Lang }) {
   );
 }
 
+/** Case study. The decision carries the most weight on the page. */
+function Mission({ lang }: { lang: Lang }) {
+  const m = gharsa.south;
+  const most = Math.max(...m.results.rows.map(([, n]) => n));
+  const part = (x: { title: T; text: T }) => <div><h3>{x.title[lang]}</h3><p>{x.text[lang]}</p></div>;
+  return (
+    <Topic id={m.id} title={m.title[lang]} ruled note={<p className="note">{m.meta[lang].split(" · ").map((x) => <span key={x}>{x}</span>)}</p>}>
+      <div className="case">
+        <dl className="stats facts">
+          {m.facts.map((x) => <div key={x.n}><dt>{x.label[lang]}</dt><dd className="big">{num(x.n, lang)}</dd></div>)}
+        </dl>
+        <figure>
+          <Photo photo={missionTeam} alt="" sizes="(min-width: 960px) 60vw, 90vw" />
+          <figcaption>{missionTeam[lang]}</figcaption>
+        </figure>
+        <div className="pair">{part(m.why)}{part(m.role)}</div>
+        <div className="decision"><h3>{m.decision.title[lang]}</h3><p>{m.decision.text[lang]}</p></div>
+        <div className="pair">{part(m.planted)}<Photo photo={sitePhoto("planting")} alt={m.planted.photo[lang]} sizes="(min-width: 960px) 29vw, (min-width: 720px) 44vw, 90vw" /></div>
+        <div>
+          <h3>{m.results.title[lang]}</h3>
+          <table className="bars">
+            <caption>{m.results.caption[lang]}</caption>
+            <tbody>
+              {m.results.rows.map(([place, n]) => (
+                <tr key={place}><th scope="row">{place}</th><td><i aria-hidden="true" style={{ width: `${(n / most) * 100}%` }} /></td><td>{num(n, lang)}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {part(m.next)}
+      </div>
+    </Topic>
+  );
+}
+
 function Environment({ lang }: { lang: Lang }) {
   const { season, south, field } = gharsa;
   return (
@@ -116,23 +151,7 @@ function Environment({ lang }: { lang: Lang }) {
         </div>
         <a className="button" href={links.gharsa} {...out}>{gharsa.link[lang]}</a>
       </section>
-      <Topic id={south.id} title={south.title[lang]} ruled note={<p className="note">{south.text[lang]}</p>}>
-        <div className="south-lead">
-          <figure>
-            <Photo photo={missionTeam} alt={missionTeam[lang] ?? ""} sizes="(min-width: 960px) 58vw, 90vw" />
-            <figcaption>{missionTeam[lang]}</figcaption>
-          </figure>
-          <ol className="stops">
-            {stops.map((s) => (
-              <li key={s.photo}>
-                <Photo photo={sitePhoto(s.photo)} alt="" sizes="(min-width: 960px) 30vw, (min-width: 720px) 44vw, 90vw" />
-                <h3>{s.place[lang]}</h3>
-                <p>{s.text[lang]}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </Topic>
+      <Mission lang={lang} />
       <Topic id={field.id} title={field.title[lang]}><Gallery lang={lang} /></Topic>
     </>
   );
@@ -146,9 +165,12 @@ function Projects({ lang }: { lang: Lang }) {
         <section className="project" key={p.id} id={p.id} style={{ "--mark": p.mark } as CSSProperties}>
           <div>
             <h2>{p.name}</h2>
-            <p className="role">{p.role[lang]}</p>
-            <p>{p.text[lang]}</p>
-            <ul>{p.points.map((x) => <li key={x.en}>{x[lang]}</li>)}</ul>
+            <p className="about">{p.text[lang]}</p>
+            <dl>
+              <dt>{projectLabels.problem[lang]}</dt><dd>{p.problem[lang]}</dd>
+              <dt>{projectLabels.role[lang]}</dt><dd>{p.role[lang]}</dd>
+              <dt>{projectLabels.does[lang]}</dt><dd><ul className="list">{p.points.map((x) => <li key={x.en}>{x[lang]}</li>)}</ul></dd>
+            </dl>
             <a className="button" href={p.url} {...out} aria-label={`${ui.visit[lang]}: ${p.name}`}>{ui.visit[lang]}</a>
           </div>
           <a className="screen" href={p.url} {...out} tabIndex={-1} aria-hidden="true"><Photo photo={sitePhoto(p.photo)} alt="" sizes="(min-width: 860px) 56vw, 92vw" /></a>
@@ -173,8 +195,9 @@ function Experience({ lang }: { lang: Lang }) {
                 <p className="when">{j.when[lang]}</p>
                 <h3>{j.role[lang]}</h3>
                 <p className="org">{j.org[lang]}</p>
-                <p>{j.text[lang]}</p>
-                {j.award && <figure><Photo photo={sitePhoto("award")} alt="" sizes="(min-width: 960px) 48vw, 84vw" /><figcaption>{j.award[lang]}</figcaption></figure>}
+                <ul className="list">{j.points.map((x) => <li key={x.en}>{x[lang]}</li>)}</ul>
+                {j.gharsa && <a className="more" href={href(lang, "environment")}>{gharsaLink[lang]}</a>}
+                {j.photo && <figure><Photo photo={j.photo === "award" ? sitePhoto("award") : youthDay} alt="" sizes="(min-width: 960px) 40vw, 84vw" /><figcaption>{(j.caption ?? (youthDay as Partial<T>))[lang]}</figcaption></figure>}
               </li>
             ))}
           </ol>
@@ -184,6 +207,8 @@ function Experience({ lang }: { lang: Lang }) {
   );
 }
 
+const species = (text: string) => text.split("*").map((x, i) => (i % 2 ? <i key={x} lang="la">{x}</i> : x));
+
 function Education({ lang }: { lang: Lang }) {
   return (
     <>
@@ -192,7 +217,9 @@ function Education({ lang }: { lang: Lang }) {
       </Head>
       {study.map((s) => (
         <Topic key={s.id} id={s.id} title={s.title[lang]}>
-          <dl className="study">{s.rows.map((r) => <div key={r.what.en}><dt>{r.when[lang]}</dt><dd><strong>{r.what[lang]}</strong>{r.note && <span>{r.note[lang]}</span>}</dd></div>)}</dl>
+          <dl className="study">{s.rows.map((r) => <div key={r.what.en}><dt>{r.when[lang]}</dt><dd><strong>{r.what[lang]}</strong>{r.note && <span>{r.note[lang]}</span>}{r === study[0].rows[0] && (
+            <div className="research"><h3>{research.title[lang]}</h3><p>{species(research.text[lang])}</p><p className="status">{research.status[lang]}</p></div>
+          )}</dd></div>)}</dl>
           {s.id === "training" && <figure className="proof"><Photo photo={sitePhoto("certificate")} alt="" sizes="(min-width: 980px) 58vw, 92vw" /><figcaption>{certificate[lang]}</figcaption></figure>}
         </Topic>
       ))}
