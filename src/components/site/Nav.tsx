@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { href, langNames, langs, pages, slugs, ui, type Lang, type PageId } from "@/data/site";
+import { href, langNames, langs, langTabs, pages, person, slugs, ui, type Lang, type PageId } from "@/data/site";
 
 export function Nav({ lang, page }: { lang: Lang; page: PageId }) {
   const menu = useRef<HTMLDialogElement>(null);
@@ -10,11 +10,11 @@ export function Nav({ lang, page }: { lang: Lang; page: PageId }) {
   ));
   return (
     <header className="top">
-      <a className="brand" href={href(lang, "home")}>Islam Hamdan</a>
+      <a className="brand" href={href(lang, "home")}>{person.full[lang]}</a>
       <nav className="tabs" aria-label={ui.menu[lang]}>{items}</nav>
       <nav className="langs" aria-label={ui.language[lang]}>
         {langs.map((l) => (
-          <a key={l} href={href(l, page)} lang={l} hrefLang={l} aria-label={langNames[l]} aria-current={l === lang ? "true" : undefined}>{l.toUpperCase()}</a>
+          <a key={l} href={href(l, page)} lang={l} hrefLang={l} data-track={`Language: ${langNames[l]}`} aria-label={langNames[l]} aria-current={l === lang ? "true" : undefined}>{langTabs[l]}</a>
         ))}
       </nav>
       <button type="button" className="burger" onClick={() => menu.current?.showModal()}>{ui.menu[lang]}</button>

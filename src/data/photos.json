@@ -90,7 +90,8 @@
    "tone": "rgb(200 216 232)",
    "en": "Awareness day with school students in Ghat",
    "es": "Jornada educativa con estudiantes en Ghat",
-   "fr": "Journée de sensibilisation avec des élèves à Ghat"
+   "fr": "Journée de sensibilisation avec des élèves à Ghat",
+   "ar": "يوم توعوي مع طلاب المدارس في غات"
   },
   "desert": {
    "id": "desert",
@@ -227,7 +228,8 @@
    "focus": "30% 50%",
    "en": "Al-Awaynat. The wall reads “Al-Awaynat brings all Libyans together”",
    "es": "Al-Awaynat. En el muro se lee: «Al-Awaynat une a todos los libios»",
-   "fr": "Al-Awaynat. Sur le mur : « Al-Awaynat réunit tous les Libyens »"
+   "fr": "Al-Awaynat. Sur le mur : « Al-Awaynat réunit tous les Libyens »",
+   "ar": "العوينات. على الجدار عبارة: «العوينات تجمع كل الليبيين»"
   }
  },
  "gallery": [
@@ -245,7 +247,8 @@
    "tone": "rgb(232 168 136)",
    "en": "Leading the southern mission team, December 2026",
    "es": "Al frente del equipo de la misión al sur, diciembre de 2026",
-   "fr": "À la tête de l'équipe de la mission dans le sud, décembre 2026"
+   "fr": "À la tête de l'équipe de la mission dans le sud, décembre 2026",
+   "ar": "مع فريق مهمة الجنوب الذي قدته، ديسمبر 2026"
   },
   {
    "id": "g-barkat-walk",
@@ -261,7 +264,8 @@
    "tone": "rgb(88 120 248)",
    "en": "Inspecting a planting site in Al-Barkat",
    "es": "Inspección de una zona de plantación en Al-Barkat",
-   "fr": "Inspection d'un site de plantation à Al-Barkat"
+   "fr": "Inspection d'un site de plantation à Al-Barkat",
+   "ar": "معاينة موقع زراعة في البركت"
   },
   {
    "id": "g-notes",
@@ -277,7 +281,8 @@
    "tone": "rgb(200 152 168)",
    "en": "Checking planting records on site",
    "es": "Revisión de los registros de plantación sobre el terreno",
-   "fr": "Vérification des registres de plantation sur le terrain"
+   "fr": "Vérification des registres de plantation sur le terrain",
+   "ar": "مراجعة سجلات الزراعة في الموقع"
   },
   {
    "id": "g-fixing-sign",
@@ -293,7 +298,8 @@
    "tone": "rgb(232 168 168)",
    "en": "Assembling the project sign in Ghat",
    "es": "Montaje del cartel del proyecto en Ghat",
-   "fr": "Montage du panneau du projet à Ghat"
+   "fr": "Montage du panneau du projet à Ghat",
+   "ar": "تركيب لافتة المشروع في غات"
   },
   {
    "id": "g-guests",
@@ -309,7 +315,8 @@
    "tone": "rgb(248 248 248)",
    "en": "Meeting the community in Ghat",
    "es": "Encuentro con la comunidad de Ghat",
-   "fr": "Rencontre avec la communauté de Ghat"
+   "fr": "Rencontre avec la communauté de Ghat",
+   "ar": "لقاء مع أهالي غات"
   },
   {
    "id": "g-youth-day",
@@ -324,7 +331,8 @@
    "tone": "rgb(24 24 24)",
    "en": "Representing Rehla on International Youth Day, 2026",
    "es": "En representación de Rehla en el Día Internacional de la Juventud, 2026",
-   "fr": "Représentation de Rehla à la Journée internationale de la jeunesse, 2026"
+   "fr": "Représentation de Rehla à la Journée internationale de la jeunesse, 2026",
+   "ar": "تمثيل رحلة في اليوم العالمي للشباب، 2026"
   }
  ]
 }

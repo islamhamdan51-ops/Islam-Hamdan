@@ -1,6 +1,6 @@
 import { allPaths, locate } from "@/data/site";
 import { Page } from "@/components/site/Page";
-import { metadataFor, person } from "@/components/site/Shell";
+import { metadataFor, schema } from "@/components/site/Shell";
 
 type Props = { params: Promise<{ path?: string[] }> };
 
@@ -16,7 +16,7 @@ export default async function Route({ params }: Props) {
   const { lang, page } = locate((await params).path);
   return (
     <>
-      {page === "home" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person(lang)) }} />}
+      {page === "home" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(lang)) }} />}
       <Page lang={lang} page={page} />
     </>
   );

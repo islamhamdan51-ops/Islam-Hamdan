@@ -3,19 +3,19 @@
     "portrait": { "crop": [0.0986, 0.1, 0.5694, 0.9], "quality": 90 },
     "desert": { "balance": [1.06, 1.14, 0.95], "focus": "90% 50%" },
     "register": { "balance": [1.04, 1.13, 0.94], "focus": "85% 50%" },
-    "wall": { "balance": [1, 1.11, 0.9], "focus": "30% 50%", "en": "Al-Awaynat. The wall reads “Al-Awaynat brings all Libyans together”", "es": "Al-Awaynat. En el muro se lee: «Al-Awaynat une a todos los libios»", "fr": "Al-Awaynat. Sur le mur : « Al-Awaynat réunit tous les Libyens »" },
-    "circle": { "en": "Awareness day with school students in Ghat", "es": "Jornada educativa con estudiantes en Ghat", "fr": "Journée de sensibilisation avec des élèves à Ghat" },
+    "wall": { "balance": [1, 1.11, 0.9], "focus": "30% 50%", "en": "Al-Awaynat. The wall reads “Al-Awaynat brings all Libyans together”", "es": "Al-Awaynat. En el muro se lee: «Al-Awaynat une a todos los libios»", "fr": "Al-Awaynat. Sur le mur : « Al-Awaynat réunit tous les Libyens »", "ar": "العوينات. على الجدار عبارة: «العوينات تجمع كل الليبيين»" },
+    "circle": { "en": "Awareness day with school students in Ghat", "es": "Jornada educativa con estudiantes en Ghat", "fr": "Journée de sensibilisation avec des élèves à Ghat", "ar": "يوم توعوي مع طلاب المدارس في غات" },
     "award": { "balance": [1, 1.04, 0.97] },
     "planting": { "focus": "70% 50%" },
     "falcon": { "focus": "75% 40%" },
     "ghat-lead": { "focus": "45% 30%" }
   },
   "gallery": {
-    "akakus-team": { "order": 1, "en": "Leading the southern mission team, December 2026", "es": "Al frente del equipo de la misión al sur, diciembre de 2026", "fr": "À la tête de l'équipe de la mission dans le sud, décembre 2026" },
-    "barkat-walk": { "order": 2, "en": "Inspecting a planting site in Al-Barkat", "es": "Inspección de una zona de plantación en Al-Barkat", "fr": "Inspection d'un site de plantation à Al-Barkat" },
-    "notes": { "order": 3, "balance": [0.99, 1.09, 0.93], "en": "Checking planting records on site", "es": "Revisión de los registros de plantación sobre el terreno", "fr": "Vérification des registres de plantation sur le terrain" },
-    "fixing-sign": { "order": 4, "balance": [0.98, 1.08, 0.93], "en": "Assembling the project sign in Ghat", "es": "Montaje del cartel del proyecto en Ghat", "fr": "Montage du panneau du projet à Ghat" },
-    "guests": { "order": 5, "en": "Meeting the community in Ghat", "es": "Encuentro con la comunidad de Ghat", "fr": "Rencontre avec la communauté de Ghat" },
-    "youth-day": { "order": 6, "en": "Representing Rehla on International Youth Day, 2026", "es": "En representación de Rehla en el Día Internacional de la Juventud, 2026", "fr": "Représentation de Rehla à la Journée internationale de la jeunesse, 2026" }
+    "akakus-team": { "order": 1, "en": "Leading the southern mission team, December 2026", "es": "Al frente del equipo de la misión al sur, diciembre de 2026", "fr": "À la tête de l'équipe de la mission dans le sud, décembre 2026", "ar": "مع فريق مهمة الجنوب الذي قدته، ديسمبر 2026" },
+    "barkat-walk": { "order": 2, "en": "Inspecting a planting site in Al-Barkat", "es": "Inspección de una zona de plantación en Al-Barkat", "fr": "Inspection d'un site de plantation à Al-Barkat", "ar": "معاينة موقع زراعة في البركت" },
+    "notes": { "order": 3, "balance": [0.99, 1.09, 0.93], "en": "Checking planting records on site", "es": "Revisión de los registros de plantación sobre el terreno", "fr": "Vérification des registres de plantation sur le terrain", "ar": "مراجعة سجلات الزراعة في الموقع" },
+    "fixing-sign": { "order": 4, "balance": [0.98, 1.08, 0.93], "en": "Assembling the project sign in Ghat", "es": "Montaje del cartel del proyecto en Ghat", "fr": "Montage du panneau du projet à Ghat", "ar": "تركيب لافتة المشروع في غات" },
+    "guests": { "order": 5, "en": "Meeting the community in Ghat", "es": "Encuentro con la comunidad de Ghat", "fr": "Rencontre avec la communauté de Ghat", "ar": "لقاء مع أهالي غات" },
+    "youth-day": { "order": 6, "en": "Representing Rehla on International Youth Day, 2026", "es": "En representación de Rehla en el Día Internacional de la Juventud, 2026", "fr": "Représentation de Rehla à la Journée internationale de la jeunesse, 2026", "ar": "تمثيل رحلة في اليوم العالمي للشباب، 2026" }
   }
 }

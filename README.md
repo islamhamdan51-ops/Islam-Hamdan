@@ -1,13 +1,14 @@
 # Islam Hamdan, portfolio
 
-Five pages in English, Spanish and French, built as a static Next.js site.
+Five pages in English, Spanish, French and Arabic, built as a static Next.js site.
 
 | What | Where |
 | --- | --- |
-| All text, in three languages | `src/data/site.ts` |
+| All text, in four languages | `src/data/site.ts` |
 | Pages and components | `src/components/site/` |
 | Styles | `src/app/globals.css` |
 | Adding photos (any format) | `photos/README.md` |
+| Analytics (Umami website ID; nothing loads while it is empty) | `analytics` in `src/data/site.ts` |
 | CV source (export to `public/cv/`) | `cv/Islam_Hamdan_CV.docx` |
 | Redirects | `vercel.json`, and matching pages in `public/` for GitHub Pages |
 

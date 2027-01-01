@@ -13,6 +13,7 @@ export type PhotoData = {
   es?: string;
   en?: string;
   fr?: string;
+  ar?: string;
 };
 
 export const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

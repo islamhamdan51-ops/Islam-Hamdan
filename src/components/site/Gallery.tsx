@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { ui, type Lang } from "@/data/site";
+import { dir, ui, type Lang } from "@/data/site";
 import { galleryPhotos as photos, Photo } from "./Photo";
 
 export function Gallery({ lang }: { lang: Lang }) {
@@ -10,15 +10,16 @@ export function Gallery({ lang }: { lang: Lang }) {
   const caption = (i: number) => photos[i][lang] ?? ui.photo[lang];
   const go = (by: number) => setAt((i) => (i === null ? i : (i + by + photos.length) % photos.length));
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === "ArrowRight") go(1);
-    if (e.key === "ArrowLeft") go(-1);
+    const right = dir(lang) === "rtl" ? -1 : 1;
+    if (e.key === "ArrowRight") go(right);
+    if (e.key === "ArrowLeft") go(-right);
   };
   return (
     <>
       <ul className="wall">
         {photos.map((p, i) => (
           <li key={p.file}>
-            <button type="button" onClick={() => { setAt(i); box.current?.showModal(); }}>
+            <button type="button" data-track="Photo opened" onClick={() => { setAt(i); box.current?.showModal(); }}>
               <Photo photo={p} alt={caption(i)} sizes="(min-width: 960px) 20vw, 44vw" />
               {p[lang] && <span aria-hidden="true">{p[lang]}</span>}
             </button>

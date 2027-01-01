@@ -140,8 +140,8 @@ async function main() {
   const gallery = [];
   done.sort((a, b) => (a.edit.order ?? 999) - (b.edit.order ?? 999) || a.key.localeCompare(b.key));
   for (const { group, key, edit, photo } of done) {
-    const { en, es, fr, focus } = edit;
-    const entry = { id: photo.id, file: photo.file, w: photo.w, h: photo.h, widths: photo.widths, tone: photo.tone, ...(focus && { focus }), ...(en && { en }), ...(es && { es }), ...(fr && { fr }) };
+    const { en, es, fr, ar, focus } = edit;
+    const entry = { id: photo.id, file: photo.file, w: photo.w, h: photo.h, widths: photo.widths, tone: photo.tone, ...(focus && { focus }), ...(en && { en }), ...(es && { es }), ...(fr && { fr }), ...(ar && { ar }) };
     if (group === "site") site[key] = entry;
     else gallery.push(entry);
   }
