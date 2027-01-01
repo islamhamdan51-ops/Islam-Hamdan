@@ -195,12 +195,12 @@ export const stops: { photo: SitePhoto; place: T; text: T }[] = [
 ];
 
 /* ---------- side projects ---------- */
-export const projects: { id: string; photo: SitePhoto; url: string; tint: string; name: string; role: T; text: T; points: T[] }[] = [
+export const projects: { id: string; photo: SitePhoto; url: string; mark: string; name: string; role: T; text: T; points: T[] }[] = [
   {
     id: "manarah",
     photo: "app-manarah",
     url: "https://halaqa-system.vercel.app/ar",
-    tint: "#d9efe2",
+    mark: "#0b9b63",
     name: "Manarah",
     role: { en: "Founder and product lead", es: "Fundador y responsable de producto", fr: "Fondateur et responsable produit" },
     text: { en: "A platform that runs Quran study circles in place of paper registers.", es: "Una plataforma que gestiona círculos de estudio del Corán en lugar de registros en papel.", fr: "Une plateforme qui gère les cercles d'étude du Coran à la place des registres papier." },
@@ -214,7 +214,7 @@ export const projects: { id: string; photo: SitePhoto; url: string; tint: string
     id: "spark",
     photo: "app-spark",
     url: "https://spark-gamma-beige.vercel.app",
-    tint: "#cfe3fa",
+    mark: "#1466c9",
     name: "SPARK",
     role: { en: "Concept and development", es: "Concepto y desarrollo", fr: "Conception et développement" },
     text: { en: "Describe your group and how much time you have, and get an interactive session to lead step by step.", es: "Describe tu grupo y el tiempo que tienes, y obtén una sesión interactiva para dirigir paso a paso.", fr: "Décrivez votre groupe et le temps dont vous disposez, et obtenez une séance interactive à animer pas à pas." },
@@ -228,7 +228,7 @@ export const projects: { id: string; photo: SitePhoto; url: string; tint: string
     id: "athar",
     photo: "app-athar",
     url: "https://a-th-r-athar.vercel.app",
-    tint: "#f3dcc0",
+    mark: "#d98a1f",
     name: "Athar",
     role: { en: "Concept and development", es: "Concepto y desarrollo", fr: "Conception et développement" },
     text: { en: "An audio and photo archive of Gharsa's songs and its volunteers.", es: "Un archivo sonoro y fotográfico de las canciones de Gharsa y sus voluntarios.", fr: "Une archive sonore et photographique des chants de Gharsa et de ses bénévoles." },
@@ -293,6 +293,12 @@ export const jobs: { id: string; title: T; items: Job[] }[] = [
     ],
   },
 ];
+
+export const speaking: T = {
+  en: "Islam Hamdan giving a talk at Rehla for Sustainable Development",
+  es: "Islam Hamdan durante una charla en Rehla for Sustainable Development",
+  fr: "Islam Hamdan lors d'une intervention chez Rehla for Sustainable Development",
+};
 
 /* ---------- education ---------- */
 export const study: { id: string; title: T; rows: { when: T; what: T; note?: T }[] }[] = [

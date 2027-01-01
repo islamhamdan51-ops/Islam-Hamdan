@@ -29,11 +29,7 @@ export function metadataFor(lang: Lang, page: PageId): Metadata {
 
 export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
-    <html lang={lang} className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
-      <head>
-        {/* content is only hidden for entrance motion once scripts are known to run */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
+    <html lang={lang} className={`${display.variable} ${text.variable}`}>
       <body>
         <a className="skip" href="#main">{ui.skip[lang]}</a>
         {children}
