@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/blue-horizon", "destination": "/", "permanent": true },
+    { "source": "/blue-horizon/", "destination": "/", "permanent": true },
+    { "source": "/:lang(es|fr)/blue-horizon", "destination": "/:lang/", "permanent": true },
+    { "source": "/:lang(es|fr)/blue-horizon/", "destination": "/:lang/", "permanent": true }
+  ]
+}

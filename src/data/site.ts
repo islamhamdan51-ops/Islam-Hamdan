@@ -6,7 +6,7 @@ export type Lang = (typeof langs)[number];
 export type T = Record<Lang, string>;
 export const langNames: T = { en: "English", es: "Español", fr: "Français" };
 
-export const slugs = ["home", "environment", "blue-horizon", "projects", "experience", "education"] as const;
+export const slugs = ["home", "environment", "projects", "experience", "education"] as const;
 export type PageId = (typeof slugs)[number];
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -25,9 +25,9 @@ export const pages: Record<PageId, { nav: T; title: T; intro: T }> = {
     nav: { en: "Home", es: "Inicio", fr: "Accueil" },
     title: { en: "Islam Hamdan, Environmental Project Officer", es: "Islam Hamdan, responsable de proyectos ambientales", fr: "Islam Hamdan, chargé de projets environnementaux" },
     intro: {
-      en: "Islam Hamdan is Project Officer for Gharsa at Rehla for Sustainable Development in Tripoli, Libya, and founder of Blue Horizon and Manarah.",
-      es: "Islam Hamdan es responsable del proyecto Gharsa en Rehla for Sustainable Development, en Trípoli (Libia), y fundador de Blue Horizon y Manarah.",
-      fr: "Islam Hamdan est chargé du projet Gharsa chez Rehla for Sustainable Development à Tripoli, en Libye, et fondateur de Blue Horizon et de Manarah.",
+      en: "Islam Hamdan is Project Officer for Gharsa at Rehla for Sustainable Development in Tripoli, Libya, and founder of Manarah.",
+      es: "Islam Hamdan es responsable del proyecto Gharsa en Rehla for Sustainable Development, en Trípoli (Libia), y fundador de Manarah.",
+      fr: "Islam Hamdan est chargé du projet Gharsa chez Rehla for Sustainable Development à Tripoli, en Libye, et fondateur de Manarah.",
     },
   },
   environment: {
@@ -37,15 +37,6 @@ export const pages: Record<PageId, { nav: T; title: T; intro: T }> = {
       en: "Gharsa is the tree-planting project of Rehla for Sustainable Development. I joined as a volunteer and now run it as project officer.",
       es: "Gharsa es el proyecto de plantación de árboles de Rehla for Sustainable Development. Entré como voluntario y hoy soy su responsable.",
       fr: "Gharsa est le projet de plantation d'arbres de Rehla for Sustainable Development. J'y suis entré comme bénévole et j'en suis aujourd'hui le chargé de projet.",
-    },
-  },
-  "blue-horizon": {
-    nav: { en: "Blue Horizon", es: "Blue Horizon", fr: "Blue Horizon" },
-    title: { en: "Blue Horizon", es: "Blue Horizon", fr: "Blue Horizon" },
-    intro: {
-      en: "An initiative I founded in January 2026 to protect the Libyan coast, together with the people who live from it.",
-      es: "Una iniciativa que fundé en enero de 2026 para proteger la costa libia junto a la gente que vive de ella.",
-      fr: "Une initiative que j'ai fondée en janvier 2026 pour protéger la côte libyenne avec celles et ceux qui en vivent.",
     },
   },
   projects: {
@@ -140,19 +131,19 @@ export const gharsa = {
     id: "results",
     title: { en: "Results so far", es: "Resultados hasta ahora", fr: "Résultats à ce jour" },
     text: {
-      en: "Every mark below is a seedling in the ground, and each one has its own QR code. There are 9,020 of them.",
-      es: "Cada marca de abajo es un plantón ya plantado, y cada uno tiene su propio código QR. Son 9.020.",
-      fr: "Chaque marque ci-dessous est un plant mis en terre, et chacun a son propre code QR. Il y en a 9 020.",
+      en: "Every mark below is a seedling we planted, and each one has its own QR code. There are 9,020 of them.",
+      es: "Cada marca de abajo es un plantón que hemos plantado, y cada uno tiene su propio código QR. Son 9.020.",
+      fr: "Chaque marque ci-dessous est un plant que nous avons mis en terre, et chacun a son propre code QR. Il y en a 9 020.",
     },
   },
   link: { en: "Gharsa website", es: "Sitio web de Gharsa", fr: "Site de Gharsa" },
-  /** Confirmed 1 January 2027: season one 4,589 + season two 4,431 so far. Update count, secondSeason.n and season.text together. */
+  /** Confirmed 1 January 2027: season one 4,589 + season two 4,431 so far. Update count, secondSeason.n, its date and season.text together. */
   count: 9020,
   countLabel: { en: "seedlings planted, each with its own QR code", es: "plantones plantados, cada uno con su código QR", fr: "plants mis en terre, chacun avec son code QR" },
   secondSeason: {
     title: { en: "Season two, still under way", es: "Segunda temporada, en curso", fr: "Deuxième saison, en cours" },
     n: 4431,
-    label: { en: "seedlings planted so far", es: "plantones plantados hasta ahora", fr: "plants mis en terre à ce jour" },
+    label: { en: "seedlings planted so far, as of 1 January 2027", es: "plantones plantados hasta ahora, a 1 de enero de 2027", fr: "plants mis en terre à ce jour, au 1er janvier 2027" },
   },
   firstSeason: { en: "Season one", es: "Primera temporada", fr: "Première saison" },
   stats: [
@@ -202,26 +193,6 @@ export const stops: { photo: SitePhoto; place: T; text: T }[] = [
     text: { en: "Environmental awareness circles with school students.", es: "Círculos de sensibilización ambiental con estudiantes.", fr: "Des cercles de sensibilisation à l'environnement avec des élèves." },
   },
 ];
-
-/* ---------- Blue Horizon ---------- */
-export const blue = {
-  id: "how-it-works",
-  title: { en: "How it works", es: "Cómo funciona", fr: "Comment ça marche" },
-  items: [
-    {
-      title: { en: "Volunteers clean the shore", es: "Voluntarios que limpian la costa", fr: "Des bénévoles nettoient le rivage" },
-      text: { en: "Coastal campaigns that remove waste and bring people back to the sea.", es: "Campañas costeras que retiran residuos y acercan a la gente al mar.", fr: "Des campagnes côtières qui retirent les déchets et rapprochent les gens de la mer." },
-    },
-    {
-      title: { en: "Freedivers see what others don't", es: "Apneístas que ven lo que otros no ven", fr: "Des apnéistes voient ce que les autres ne voient pas" },
-      text: { en: "I have been part of the freediving community since 2021. Its members share what they observe underwater.", es: "Formo parte de la comunidad de apnea desde 2021. Sus miembros comparten lo que observan bajo el agua.", fr: "Je fais partie de la communauté d'apnée depuis 2021. Ses membres partagent ce qu'ils observent sous l'eau." },
-    },
-    {
-      title: { en: "Fishermen are partners", es: "Pescadores como socios", fr: "Les pêcheurs sont des partenaires" },
-      text: { en: "Direct work with fishing communities, so conservation fits their daily life.", es: "Trabajo directo con comunidades pesqueras para que la conservación encaje en su día a día.", fr: "Un travail direct avec les communautés de pêcheurs, pour que la conservation s'accorde à leur quotidien." },
-    },
-  ] as { title: T; text: T }[],
-};
 
 /* ---------- side projects ---------- */
 export const projects: { id: string; photo: SitePhoto; url: string; tint: string; name: string; role: T; text: T; points: T[] }[] = [
@@ -283,16 +254,10 @@ export const jobs: { id: string; title: T; items: Job[] }[] = [
         text: { en: "I plan the fieldwork, coordinate with municipalities, partners and volunteers, and write the project's reports. I led the southern mission at the end of 2026.", es: "Planifico el trabajo de campo, coordino con municipios, socios y voluntarios, y redacto los informes del proyecto. Dirigí la misión al sur a finales de 2026.", fr: "Je planifie le travail de terrain, je coordonne avec les municipalités, les partenaires et les bénévoles, et je rédige les rapports du projet. J'ai dirigé la mission dans le sud fin 2026." },
       },
       {
-        when: { en: "January 2026 to now", es: "Enero de 2026 hasta hoy", fr: "Janvier 2026 à aujourd'hui" },
-        role: { en: "Founder, Blue Horizon", es: "Fundador, Blue Horizon", fr: "Fondateur, Blue Horizon" },
-        org: { en: "Marine sustainability initiative", es: "Iniciativa de sostenibilidad marina", fr: "Initiative pour la durabilité marine" },
-        text: { en: "Coastal campaigns with volunteers and freedivers, and direct partnerships with fishermen.", es: "Campañas costeras con voluntarios y apneístas, y alianzas directas con pescadores.", fr: "Des campagnes côtières avec bénévoles et apnéistes, et des partenariats directs avec les pêcheurs." },
-      },
-      {
         when: { en: "November 2025 to July 2026", es: "Noviembre de 2025 a julio de 2026", fr: "Novembre 2025 à juillet 2026" },
         role: { en: "Team supervisor and volunteer, Gharsa", es: "Supervisor de equipo y voluntario, Gharsa", fr: "Superviseur d'équipe et bénévole, Gharsa" },
         org: { en: "Rehla for Sustainable Development", es: "Rehla for Sustainable Development", fr: "Rehla for Sustainable Development" },
-        text: { en: "I supervised more than 60 volunteers across 11 municipalities.", es: "Supervisé a más de 60 voluntarios en 11 municipios.", fr: "J'ai encadré plus de 60 bénévoles dans 11 municipalités." },
+        text: { en: "I supervised more than 60 volunteers across 11 municipalities in season one.", es: "Supervisé a más de 60 voluntarios en 11 municipios en la primera temporada.", fr: "J'ai encadré plus de 60 bénévoles dans 11 municipalités pendant la première saison." },
         award: { en: "Outstanding Volunteer Award, first place", es: "Premio al Voluntario Destacado, primer puesto", fr: "Prix du bénévole exceptionnel, première place" },
       },
     ],
@@ -372,7 +337,7 @@ export const certificate: T = {
 
 export const contact = {
   title: { en: "Contact", es: "Contacto", fr: "Contact" },
-  body: { en: "For environmental partnerships, marine work or a digital project.", es: "Para alianzas ambientales, trabajo marino o un proyecto digital.", fr: "Pour un partenariat environnemental, un travail en mer ou un projet numérique." },
+  body: { en: "For environmental projects, partnerships or digital work.", es: "Para proyectos ambientales, alianzas o trabajo digital.", fr: "Pour des projets environnementaux, des partenariats ou des travaux numériques." },
   email: { en: "Email", es: "Correo", fr: "E-mail" },
 };
 

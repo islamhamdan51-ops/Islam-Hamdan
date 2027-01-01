@@ -1,6 +1,6 @@
 # Islam Hamdan, portfolio
 
-Six pages in English, Spanish and French, built as a static Next.js site.
+Five pages in English, Spanish and French, built as a static Next.js site.
 
 | What | Where |
 | --- | --- |
@@ -8,7 +8,8 @@ Six pages in English, Spanish and French, built as a static Next.js site.
 | Pages and components | `src/components/site/` |
 | Styles | `src/app/globals.css` |
 | Adding photos (any format) | `photos/README.md` |
-| Blue Horizon logo files | `public/brand/` |
+| CV source (export to `public/cv/`) | `cv/Islam_Hamdan_CV.docx` |
+| Redirects | `vercel.json`, and matching pages in `public/` for GitHub Pages |
 
 ```bash
 npm install

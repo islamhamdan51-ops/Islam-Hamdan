@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import { blue, certificate, contact, gharsa, home, href, jobs, links, num, pages, projects, slugs, stops, study, ui, type Lang, type PageId, type T } from "@/data/site";
+import { certificate, contact, gharsa, home, href, jobs, links, num, pages, projects, slugs, stops, study, ui, type Lang, type PageId, type T } from "@/data/site";
 import { Gallery } from "./Gallery";
 import { Hose, Open, Reveals } from "./Motion";
 import { Nav } from "./Nav";
 import { base, Photo, sitePhoto } from "./Photo";
 import { Sprout } from "./Sprout";
-import { Count, Trees } from "./Trees";
+import { Trees } from "./Trees";
 
 const out = { target: "_blank", rel: "noreferrer" };
 
@@ -86,14 +86,14 @@ function Environment({ lang }: { lang: Lang }) {
         <h2>{season.title[lang]}</h2>
         <p>{season.text[lang]}</p>
         <Trees count={gharsa.count} label={`${num(gharsa.count, lang)} ${gharsa.countLabel[lang]}`} />
-        <p className="total"><b><Count n={gharsa.count} lang={lang} /></b> {gharsa.countLabel[lang]}</p>
+        <p className="total"><b>{num(gharsa.count, lang)}</b> {gharsa.countLabel[lang]}</p>
         <h3>{gharsa.firstSeason[lang]}</h3>
         <dl className="stats">
-          {gharsa.stats.map((s) => <div key={s.n}><dd><Count n={s.n} plus={s.plus} lang={lang} /></dd><dt>{s.label[lang]}</dt></div>)}
+          {gharsa.stats.map((s) => <div key={s.n}><dd>{num(s.n, lang)}{s.plus && "+"}</dd><dt>{s.label[lang]}</dt></div>)}
         </dl>
         <h3>{gharsa.secondSeason.title[lang]}</h3>
         <dl className="stats">
-          <div><dd><Count n={gharsa.secondSeason.n} lang={lang} /></dd><dt>{gharsa.secondSeason.label[lang]}</dt></div>
+          <div><dd>{num(gharsa.secondSeason.n, lang)}</dd><dt>{gharsa.secondSeason.label[lang]}</dt></div>
         </dl>
         <a className="button" href={links.gharsa} {...out}>{gharsa.link[lang]}</a>
       </section>
@@ -117,26 +117,6 @@ function Environment({ lang }: { lang: Lang }) {
         </ol>
       </section>
       <Topic id={field.id} title={field.title[lang]}><Gallery lang={lang} /></Topic>
-    </>
-  );
-}
-
-const wave = "M0 40C120 10 240 10 360 40s240 30 360 0 240-30 360 0 240 30 360 0V120H0Z";
-function BlueHorizon({ lang }: { lang: Lang }) {
-  return (
-    <>
-      <header className="blue-head">
-        <h1><img src={`${base}/brand/blue-horizon.svg`} alt="Blue Horizon" width={522} height={338} /></h1>
-        <p>{pages["blue-horizon"].intro[lang]}</p>
-      </header>
-      <section className="sea" id={blue.id}>
-        <div className="waves" aria-hidden="true">{[0, 1, 2].map((i) => <svg key={i} viewBox="0 0 1440 120" preserveAspectRatio="none"><path d={wave} /></svg>)}</div>
-        <div className="school" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <svg key={i} viewBox="0 0 60 24"><path d="M2 12C14 0 34 0 46 12 34 24 14 24 2 12ZM43 12l14-10-4 10 4 10Z" /></svg>)}</div>
-        <div className="sea-in">
-          <h2>{blue.title[lang]}</h2>
-          <ul>{blue.items.map((x) => <li key={x.title.en} data-r=""><h3>{x.title[lang]}</h3><p>{x.text[lang]}</p></li>)}</ul>
-        </div>
-      </section>
     </>
   );
 }
@@ -202,7 +182,7 @@ function Education({ lang }: { lang: Lang }) {
   );
 }
 
-const views = { home: Home, environment: Environment, "blue-horizon": BlueHorizon, projects: Projects, experience: Experience, education: Education };
+const views = { home: Home, environment: Environment, projects: Projects, experience: Experience, education: Education };
 
 export function Page({ lang, page }: { lang: Lang; page: PageId }) {
   const View = views[page];
