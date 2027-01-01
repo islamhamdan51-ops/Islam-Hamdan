@@ -1,6 +1,6 @@
 import { allPaths, locate } from "@/data/site";
 import { Page } from "@/components/site/Page";
-import { metadataFor } from "@/components/site/Shell";
+import { metadataFor, person } from "@/components/site/Shell";
 
 type Props = { params: Promise<{ path?: string[] }> };
 
@@ -14,5 +14,10 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Route({ params }: Props) {
   const { lang, page } = locate((await params).path);
-  return <Page lang={lang} page={page} />;
+  return (
+    <>
+      {page === "home" && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person(lang)) }} />}
+      <Page lang={lang} page={page} />
+    </>
+  );
 }

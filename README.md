@@ -15,6 +15,7 @@ Five pages in English, Spanish and French, built as a static Next.js site.
 npm install
 npm run dev     # http://localhost:3000
 npm run build   # static site in out/
+npm run lint && npm run typecheck
 ```
 
 Pushing to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`. On Vercel no settings are needed.

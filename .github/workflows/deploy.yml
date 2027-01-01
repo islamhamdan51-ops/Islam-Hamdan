@@ -34,7 +34,8 @@ jobs:
         env:
           # /Islam-Hamdan on github.io, empty on a custom domain
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # this copy names the Vercel site as the original, so search engines list one site, not two
+          SITE_URL: https://islam-hamdan.vercel.app
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

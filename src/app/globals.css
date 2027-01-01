@@ -1,5 +1,7 @@
 /* One identity for every page: white, ink, and the green of the seedling. */
 @view-transition { navigation: auto; }
+/* stands in for the heading font while it loads, at the same width, so lines do not jump */
+@font-face { font-family: "Heading Stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Liberation Sans Bold"); font-weight: 500 700; size-adjust: 105%; }
 :root {
   color-scheme: light;
 
@@ -18,7 +20,7 @@
   --text-l: 1.25rem;
   --head-s: 1.25rem;
   --head-m: clamp(1.625rem, 2.6vw, 2.25rem);
-  --head-l: clamp(2.125rem, 4.2vw, 3.5rem);
+  --head-l: clamp(1.875rem, 4.2vw, 3.5rem);
   --head-xl: clamp(3.5rem, min(10.4vw, 17svh), 9rem);
 
   /* spacing, in steps of 8 */
@@ -44,7 +46,7 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--bar); -webkit-text-siz
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--text-m)/1.65 var(--text), system-ui, sans-serif; overflow-x: clip; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3, .big { font-family: var(--display), var(--text), sans-serif; font-weight: 600; line-height: 1.15; text-wrap: balance; }
+h1, h2, h3, .big { font-family: var(--display), "Heading Stand-in", var(--text), sans-serif; font-weight: 600; line-height: 1.15; text-wrap: balance; }
 h1 { font-size: var(--head-l); letter-spacing: -0.03em; }
 h2 { font-size: var(--head-m); letter-spacing: -0.02em; }
 h3 { font-size: var(--head-s); line-height: 1.3; }
@@ -66,7 +68,7 @@ figcaption { margin-top: var(--s1); font-size: var(--text-s); line-height: 1.5; 
 
 /* site bar */
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--s3); height: var(--bar); padding-inline: var(--gutter); background: var(--paper); border-bottom: var(--line); view-transition-name: top; }
-.brand { font: 600 var(--text-m)/1 var(--display), sans-serif; text-decoration: none; white-space: nowrap; padding-block: var(--s2); margin-inline-end: auto; }
+.brand { font: 600 var(--text-m)/1 var(--display), "Heading Stand-in", sans-serif; text-decoration: none; white-space: nowrap; padding-block: var(--s2); margin-inline-end: auto; }
 .tabs { display: flex; align-self: stretch; gap: var(--s3); }
 .tabs a { display: flex; align-items: center; border-block: 3px solid transparent; text-decoration: none; font-size: var(--text-s); white-space: nowrap; }
 .tabs a:hover { color: var(--accent); }
@@ -78,7 +80,7 @@ figcaption { margin-top: var(--s1); font-size: var(--text-s); line-height: 1.5; 
 .menu { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; margin: 0; padding: 10px var(--gutter) var(--s5); background: var(--paper); color: var(--ink); }
 .menu > button { display: block; margin-inline-start: auto; min-height: var(--tap); font-weight: 500; }
 .menu nav { display: grid; margin-top: var(--s2); }
-.menu nav a { font: 600 var(--head-m)/1.3 var(--display), sans-serif; text-decoration: none; padding-block: var(--s2); border-top: var(--line); }
+.menu nav a { font: 600 var(--head-m)/1.3 var(--display), "Heading Stand-in", sans-serif; text-decoration: none; padding-block: var(--s2); border-top: var(--line); }
 .menu nav a[aria-current] { color: var(--accent); }
 @media (max-width: 959px) { .tabs { display: none; } .burger { display: block; } .top { gap: var(--s1); } }
 
@@ -90,7 +92,7 @@ figcaption { margin-top: var(--s1); font-size: var(--text-s); line-height: 1.5; 
 .lead { font-size: var(--text-l); line-height: 1.5; max-width: 34ch; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .hero .role { color: var(--soft); }
-.hero .role strong { display: block; font: 600 var(--head-s)/1.4 var(--display), sans-serif; color: var(--ink); }
+.hero .role strong { display: block; font: 600 var(--head-s)/1.4 var(--display), "Heading Stand-in", sans-serif; color: var(--ink); }
 .hero-photo img { height: 100%; object-position: 50% 12%; }
 /* the ground line runs under the name and stops at the portrait */
 .row { position: absolute; left: 0; bottom: 0; width: calc(100% * 1.25 / 2.25); height: 62px; pointer-events: none; }
@@ -154,7 +156,7 @@ figcaption { margin-top: var(--s1); font-size: var(--text-s); line-height: 1.5; 
 @media (max-width: 719px) { .does li { grid-template-columns: minmax(0, 1fr); } }
 .doors a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: var(--s1) var(--s4); padding-block: var(--s3); border-top: var(--line); text-decoration: none; }
 .doors li:last-child a { border-bottom: var(--line); }
-.doors strong { font: 600 var(--head-s)/1.3 var(--display), sans-serif; color: var(--accent); }
+.doors strong { font: 600 var(--head-s)/1.3 var(--display), "Heading Stand-in", sans-serif; color: var(--accent); }
 .doors a:hover strong { text-decoration: underline; }
 @media (max-width: 719px) { .doors a { grid-template-columns: minmax(0, 1fr); } }
 
@@ -164,7 +166,7 @@ figcaption { margin-top: var(--s1); font-size: var(--text-s); line-height: 1.5; 
 .trees { margin-top: var(--s4); border-bottom: var(--line-strong); }
 .trees canvas { display: block; width: 100%; }
 .season .total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s3); margin-top: var(--s3); font-size: var(--text-l); font-weight: 500; max-width: none; }
-.total b { font: 600 clamp(3.5rem, 8vw, 7rem)/1 var(--display), sans-serif; letter-spacing: -0.04em; color: var(--accent); }
+.total b { font: 600 clamp(3.5rem, 8vw, 7rem)/1 var(--display), "Heading Stand-in", sans-serif; letter-spacing: -0.04em; color: var(--accent); }
 .seasons { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); gap: var(--s4) var(--gap); margin-block: var(--s5) var(--s4); }
 .seasons h3 { padding-top: var(--s2); border-top: var(--line-strong); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: var(--s3); margin-top: var(--s3); }
@@ -223,7 +225,7 @@ figcaption { margin-top: var(--s1); font-size: var(--text-s); line-height: 1.5; 
 .study > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4px var(--s3); padding-block: var(--s2); border-top: var(--line); }
 .study > div:first-child { border-top: 0; padding-top: 0; }
 .study dt { color: var(--soft); }
-.study strong { display: block; font: 600 var(--head-s)/1.35 var(--display), sans-serif; }
+.study strong { display: block; font: 600 var(--head-s)/1.35 var(--display), "Heading Stand-in", sans-serif; }
 .study span { display: block; margin-top: 4px; }
 .research { margin-top: var(--s2); padding-left: var(--s2); border-left: 3px solid var(--accent); }
 .research p { margin-top: 4px; }
@@ -247,10 +249,16 @@ figcaption { margin-top: var(--s1); font-size: var(--text-s); line-height: 1.5; 
 .viewer button:hover { text-decoration: underline; }
 .viewer :focus-visible, .contact :focus-visible { outline-color: var(--paper); }
 
+/* page not found */
+.lost { padding: var(--section) var(--gutter); }
+.lost li { margin-top: var(--s4); padding-top: var(--s3); border-top: var(--line); }
+.lost nav { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+.lost a { line-height: var(--tap); font-weight: 500; color: var(--accent); }
+
 /* way on, and contact */
 .next { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s3); padding: var(--s4) var(--gutter); border-top: var(--line); text-decoration: none; }
 .next span { color: var(--soft); }
-.next strong { font: 600 var(--head-m)/1.2 var(--display), sans-serif; color: var(--accent); }
+.next strong { font: 600 var(--head-m)/1.2 var(--display), "Heading Stand-in", sans-serif; color: var(--accent); }
 .next:hover strong { text-decoration: underline; }
 .contact { position: relative; background: var(--ink); color: var(--paper); overflow: hidden; }
 .contact > img { position: absolute; inset: 0; height: 100%; }
@@ -260,7 +268,7 @@ figcaption { margin-top: var(--s1); font-size: var(--text-s); line-height: 1.5; 
 .contact ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s4); margin-top: var(--s5); }
 .contact li a { display: block; padding-block: var(--s2); border-top: 1px solid; text-decoration: none; }
 .contact li span { display: block; font-size: var(--text-s); }
-.contact li strong { font: 500 var(--text-l)/1.5 var(--display), sans-serif; overflow-wrap: anywhere; }
+.contact li strong { font: 500 var(--text-l)/1.5 var(--display), "Heading Stand-in", sans-serif; overflow-wrap: anywhere; }
 .contact li a:hover strong { text-decoration: underline; }
 @media (max-width: 859px) { .contact ul { grid-template-columns: minmax(0, 1fr); margin-top: var(--s4); } }
 
