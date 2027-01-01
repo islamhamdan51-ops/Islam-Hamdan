@@ -176,11 +176,12 @@
   },
   "portrait": {
    "id": "portrait",
-   "file": "portrait-fb99b3c7",
+   "file": "portrait-f92e4c31",
    "w": 2393,
    "h": 3074,
    "widths": [
     480,
+    750,
     960,
     1600,
     2393
@@ -230,6 +231,18 @@
    "es": "Al-Awaynat. En el muro se lee: «Al-Awaynat une a todos los libios»",
    "fr": "Al-Awaynat. Sur le mur : « Al-Awaynat réunit tous les Libyens »",
    "ar": "العوينات. على الجدار عبارة: «العوينات تجمع كل الليبيين»"
+  },
+  "youth-leaders": {
+   "id": "youth-leaders",
+   "file": "youth-leaders-941a1a0b",
+   "w": 1280,
+   "h": 854,
+   "widths": [
+    480,
+    960,
+    1280
+   ],
+   "tone": "rgb(24 24 24)"
   }
  },
  "gallery": [

@@ -18,9 +18,9 @@ export function Gallery({ lang }: { lang: Lang }) {
     <>
       <ul className="wall">
         {photos.map((p, i) => (
-          <li key={p.file}>
+          <li key={p.file} data-r="">
             <button type="button" data-track="Photo opened" onClick={() => { setAt(i); box.current?.showModal(); }}>
-              <Photo photo={p} alt={caption(i)} sizes="(min-width: 960px) 20vw, 44vw" />
+              <Photo photo={p} alt={caption(i)} sizes="(min-width: 960px) 30vw, 44vw" />
               {p[lang] && <span aria-hidden="true">{p[lang]}</span>}
             </button>
           </li>

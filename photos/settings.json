@@ -1,6 +1,6 @@
 {
   "site": {
-    "portrait": { "crop": [0.0986, 0.1, 0.5694, 0.9], "quality": 90 },
+    "portrait": { "crop": [0.0986, 0.1, 0.5694, 0.9], "quality": 90, "widths": [750] },
     "desert": { "balance": [1.06, 1.14, 0.95], "focus": "90% 50%" },
     "register": { "balance": [1.04, 1.13, 0.94], "focus": "85% 50%" },
     "wall": { "balance": [1, 1.11, 0.9], "focus": "30% 50%", "en": "Al-Awaynat. The wall reads “Al-Awaynat brings all Libyans together”", "es": "Al-Awaynat. En el muro se lee: «Al-Awaynat une a todos los libios»", "fr": "Al-Awaynat. Sur le mur : « Al-Awaynat réunit tous les Libyens »", "ar": "العوينات. على الجدار عبارة: «العوينات تجمع كل الليبيين»" },

@@ -66,7 +66,7 @@ async function build({ file, id, hash, edit }) {
   // work from one reduced copy: 48-megapixel originals are slow to resize four times
   const master = await image.resize({ width: Math.min(width, 2400) }).removeAlpha().toColourspace("srgb").png({ compressionLevel: 0 }).toBuffer();
   const graded = () => (edit.balance ? sharp(master).linear(edit.balance, [0, 0, 0]) : sharp(master));
-  const widths = WIDTHS.filter((w) => w < width);
+  const widths = [...WIDTHS, ...(edit.widths ?? [])].sort((a, b) => a - b).filter((w) => w < width);
   if (width <= 2400) widths.push(width);
   await Promise.all(widths.map((w) => graded().resize({ width: w }).webp({ quality: edit.quality ?? (w > 1600 ? 74 : 79), smartSubsample: Boolean(edit.quality) }).toFile(path.join(OUT, `${id}-${hash}-${w}.webp`))));
   const { dominant: d } = await graded().stats();
@@ -104,7 +104,7 @@ async function main() {
       const key = path.parse(name).name;
       const edit = settings[group]?.[key] ?? {};
       const id = (group === "site" ? "" : "g-") + (key.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "photo");
-      const hash = createHash("sha1").update(await readFile(file)).update(JSON.stringify([VERSION, name, edit.crop, edit.balance].concat(edit.quality ?? []))).digest("hex").slice(0, 8);
+      const hash = createHash("sha1").update(await readFile(file)).update(JSON.stringify([VERSION, name, edit.crop, edit.balance].concat(edit.quality ?? [], edit.widths ?? []))).digest("hex").slice(0, 8);
       const cached = known.get(`${id}-${hash}`);
       const ready = cached && cached.widths.every((w) => existsSync(path.join(OUT, `${cached.file}-${w}.webp`)));
       const meta = { group, key, edit };

@@ -1,6 +1,7 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { analytics, certificate, contact, gharsa, gharsaLink, home, href, jobs, links, num, pages, person, projectLabels, projects, research, slugs, speaking, study, ui, type Lang, type PageId, type T } from "@/data/site";
 import { Gallery } from "./Gallery";
+import { Open, Reveals, Stem } from "./Motion";
 import { Nav } from "./Nav";
 import { base, missionTeam, Photo, sitePhoto, youthDay } from "./Photo";
 import { Sprout } from "./Sprout";
@@ -13,22 +14,23 @@ function Head({ lang, page, parts, children }: { lang: Lang; page: PageId; parts
   return (
     <header className={children ? "head with" : "head"}>
       <div>
-        <h1>{pages[page].title[lang]}</h1>
+        {/* each word rises on its own, like the name on the home page */}
+        <h1>{pages[page].title[lang].split(" ").map((x, i) => <Fragment key={i}>{i > 0 && " "}<b style={{ "--i": i } as CSSProperties}>{x}</b></Fragment>)}</h1>
         <p className="intro">{pages[page].intro[lang]}</p>
         <nav aria-label={ui.onPage[lang]}>
           <ul>{parts.map((p) => <li key={p.id}><a href={`#${p.id}`}>{p.title}</a></li>)}</ul>
         </nav>
       </div>
-      {children}
+      {children && <div className="head-side">{children}</div>}
     </header>
   );
 }
 
 /** A topic. On wide screens its title stays beside the content until the topic ends. */
-function Topic({ id, title, note, ruled, children }: { id: string; title: string; note?: ReactNode; ruled?: boolean; children: ReactNode }) {
+function Topic({ id, title, tint, children }: { id: string; title: string; tint?: boolean; children: ReactNode }) {
   return (
-    <section className={ruled ? "topic ruled" : "topic"} id={id}>
-      <div className="topic-name"><h2>{title}</h2>{note}</div>
+    <section className={tint ? "topic tint" : "topic"} id={id}>
+      <div className="topic-name"><h2>{title}</h2></div>
       <div>{children}</div>
     </section>
   );
@@ -40,7 +42,7 @@ function Home({ lang }: { lang: Lang }) {
     <>
       <section className="hero">
         <div className="hero-text">
-          <h1><span>{person.first[lang]} </span><span>{person.last[lang]}</span></h1>
+          <h1><span><b>{person.first[lang]}</b> </span><span><b>{person.last[lang]}</b></span></h1>
           <p className="role"><strong>{home.role[lang]}</strong> {home.place[lang]}</p>
           <p className="lead">{home.lead[lang]}</p>
           <div className="actions">
@@ -50,17 +52,17 @@ function Home({ lang }: { lang: Lang }) {
         </div>
         <div className="hero-photo"><Photo photo={sitePhoto("portrait")} alt={home.portrait[lang]} sizes="(min-width: 860px) max(44vw, 80vh), 100vw" eager /></div>
         <div className="row" aria-hidden="true">
-          <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 26C160 8 300 34 470 22S800 10 930 24s190 8 270 0" /></svg>
+          <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path pathLength={1} d="M0 26C160 8 300 34 470 22S800 10 930 24s190 8 270 0" /></svg>
           <Sprout /><Sprout /><Sprout /><Sprout />
         </div>
       </section>
-      <section className="proof-strip" aria-label={home.proofTitle[lang]}>
+      <section className="proof-strip tint" aria-label={home.proofTitle[lang]}>
         <dl className="stats">
           {home.proof.map((s) => <div key={s.n}><dt>{s.label[lang]}</dt><dd className="big">{num(s.n, lang)}{s.plus && "+"}</dd></div>)}
         </dl>
       </section>
-      <section className="feature">
-        <Photo photo={missionTeam} alt={missionTeam[lang] ?? ""} sizes="(min-width: 860px) 56vw, 100vw" />
+      <section className="feature tint">
+        <div data-r="wipe"><Photo photo={missionTeam} alt={missionTeam[lang] ?? ""} sizes="(min-width: 860px) 56vw, 100vw" /></div>
         <div>
           <h2>{gharsa.south.title[lang]}</h2>
           <p>{home.mission.text[lang]}</p>
@@ -78,7 +80,7 @@ function Home({ lang }: { lang: Lang }) {
         <ol className="does">
           {home.does.map((d) => (
             <li key={d.photo}>
-              <Photo photo={sitePhoto(d.photo)} alt={d.alt[lang]} sizes="(min-width: 960px) 34vw, (min-width: 720px) 48vw, 90vw" />
+              <div data-r="wipe"><Photo photo={sitePhoto(d.photo)} alt={d.alt[lang]} sizes="(min-width: 960px) 34vw, (min-width: 720px) 48vw, 90vw" /></div>
               <div><h3>{d.title[lang]}</h3><p>{d.text[lang]}</p></div>
             </li>
           ))}
@@ -88,38 +90,53 @@ function Home({ lang }: { lang: Lang }) {
   );
 }
 
-/** Case study. The decision carries the most weight on the page. */
+/** Case study: the photo opens, the facts stay beside the story, then the four stops. The decision carries the most weight. */
 function Mission({ lang }: { lang: Lang }) {
   const m = gharsa.south;
   const most = Math.max(...m.results.rows.map((x) => x.n));
   const part = (x: { title: T; text: T }) => <div><h3>{x.title[lang]}</h3><p>{x.text[lang]}</p></div>;
   return (
-    <Topic id={m.id} title={m.title[lang]} ruled note={<p className="note">{m.meta[lang].split(" · ").map((x) => <span key={x}>{x}</span>)}</p>}>
-      <div className="case">
-        <dl className="stats facts">
+    <section className="tint" aria-labelledby="mission-title">
+      <Open id={m.id} photo={<Photo photo={sitePhoto("desert")} alt={m.photo[lang]} sizes="max(100vw, 150vh)" />}>
+        <h2 id="mission-title">{m.title[lang]}</h2>
+        <p>{m.meta[lang].split(" · ").map((x) => <span key={x}>{x}</span>)}</p>
+      </Open>
+      <div className="topic">
+        <div className="topic-name"><dl className="stats facts">
           {m.facts.map((x) => <div key={x.n}><dt>{x.label[lang]}</dt><dd className="big">{num(x.n, lang)}</dd></div>)}
-        </dl>
-        <figure>
-          <Photo photo={missionTeam} alt="" sizes="(min-width: 960px) 60vw, 90vw" />
-          <figcaption>{missionTeam[lang]}</figcaption>
-        </figure>
-        <div className="pair">{part(m.why)}{part(m.role)}</div>
-        <div className="decision"><h3>{m.decision.title[lang]}</h3><p>{m.decision.text[lang]}</p></div>
-        <div className="pair">{part(m.planted)}<Photo photo={sitePhoto("planting")} alt={m.planted.photo[lang]} sizes="(min-width: 960px) 29vw, (min-width: 720px) 44vw, 90vw" /></div>
-        <div>
-          <h3>{m.results.title[lang]}</h3>
-          <table className="bars">
-            <caption>{m.results.caption[lang]}</caption>
-            <tbody>
-              {m.results.rows.map(({ place, n }) => (
-                <tr key={place.en}><th scope="row">{place[lang]}</th><td><i aria-hidden="true" style={{ width: `${(n / most) * 100}%` }} /></td><td>{num(n, lang)}</td></tr>
-              ))}
-            </tbody>
-          </table>
+        </dl></div>
+        <div className="case">
+          <div className="pair">{part(m.why)}{part(m.role)}</div>
+          <div className="decision"><h3>{m.decision.title[lang]}</h3><p>{m.decision.text[lang]}</p></div>
+          <div className="pair">{part(m.planted)}<div data-r="wipe"><Photo photo={sitePhoto("planting")} alt={m.planted.photo[lang]} sizes="(min-width: 960px) 29vw, (min-width: 720px) 44vw, 90vw" /></div></div>
+          <div>
+            <h3>{m.results.title[lang]}</h3>
+            <table className="bars">
+              <caption>{m.results.caption[lang]}</caption>
+              <tbody>
+                {m.results.rows.map(({ place, n }) => (
+                  <tr key={place.en}><th scope="row">{place[lang]}</th><td><i aria-hidden="true" style={{ width: `${(n / most) * 100}%` }} /></td><td>{num(n, lang)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {part(m.next)}
         </div>
-        {part(m.next)}
       </div>
-    </Topic>
+      {/* each stop covers the previous one from below; the list keeps its place and marks the current stop */}
+      <ol className="route">
+        {m.stops.map((s, i) => (
+          <li key={s.photo}>
+            <Photo photo={sitePhoto(s.photo)} alt="" sizes="(min-width: 860px) 70vw, 100vw" />
+            <div>
+              <ul aria-hidden="true">{m.stops.map((x, j) => <li key={x.photo} data-at={j === i ? "now" : j < i ? "past" : undefined}>{x.place[lang]}</li>)}</ul>
+              <h3>{s.place[lang]}</h3>
+              <p>{s.text[lang]}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -128,7 +145,7 @@ function Environment({ lang }: { lang: Lang }) {
   return (
     <>
       <Head lang={lang} page="environment" parts={[season, south, field].map((s) => ({ id: s.id, title: s.title[lang] }))}>
-        <Photo photo={sitePhoto("desert")} alt={south.photo[lang]} sizes="(min-width: 860px) 44vw, 90vw" eager />
+        <Photo photo={missionTeam} alt={missionTeam[lang] ?? ""} sizes="(min-width: 860px) 44vw, 90vw" eager />
       </Head>
       <section className="season" id={season.id}>
         <h2>{season.title[lang]}</h2>
@@ -161,8 +178,8 @@ function Projects({ lang }: { lang: Lang }) {
   return (
     <>
       <Head lang={lang} page="projects" parts={projects.map((p) => ({ id: p.id, title: p.name[lang] }))} />
-      {projects.map((p) => (
-        <section className="project" key={p.id} id={p.id} style={{ "--mark": p.mark } as CSSProperties}>
+      {projects.map((p, i) => (
+        <section className={i === 1 ? "project tint" : "project"} key={p.id} id={p.id} style={{ "--mark": p.mark } as CSSProperties}>
           <div>
             <h2>{p.name[lang]}</h2>
             <p className="about">{p.text[lang]}</p>
@@ -173,7 +190,7 @@ function Projects({ lang }: { lang: Lang }) {
             </dl>
             <a className="button" href={p.url} {...out} aria-label={`${ui.visit[lang]}: ${p.name[lang]}`} data-track={`Project: ${p.name.en}`}>{ui.visit[lang]}</a>
           </div>
-          <a className="screen" href={p.url} {...out} tabIndex={-1} aria-hidden="true"><Photo photo={sitePhoto(p.photo)} alt="" sizes="(min-width: 860px) 56vw, 92vw" /></a>
+          <a className="screen" data-r="" href={p.url} {...out} tabIndex={-1} aria-hidden="true"><Photo photo={sitePhoto(p.photo)} alt="" sizes="(min-width: 860px) 56vw, 92vw" /></a>
         </section>
       ))}
     </>
@@ -187,20 +204,23 @@ function Experience({ lang }: { lang: Lang }) {
         <Photo photo={sitePhoto("speaking")} alt={speaking[lang]} sizes="(min-width: 860px) 44vw, 90vw" eager />
       </Head>
       {jobs.map((g) => (
-        <Topic key={g.id} id={g.id} title={g.title[lang]}>
-          <ol className="path">
-            {g.items.map((j) => (
-              <li key={j.role.en}>
-                <Sprout />
-                <p className="when">{j.when[lang]}</p>
-                <h3>{j.role[lang]}</h3>
-                <p className="org">{j.org[lang]}</p>
-                <ul className="list">{j.points.map((x) => <li key={x.en}>{x[lang]}</li>)}</ul>
-                {j.gharsa && <a className="more" href={href(lang, "environment")}>{gharsaLink[lang]}</a>}
-                {j.photo && <figure><Photo photo={j.photo === "award" ? sitePhoto("award") : youthDay} alt="" sizes="(min-width: 960px) 40vw, 84vw" /><figcaption>{(j.caption ?? (youthDay as Partial<T>))[lang]}</figcaption></figure>}
-              </li>
-            ))}
-          </ol>
+        <Topic key={g.id} id={g.id} title={g.title[lang]} tint={g.id === "community"}>
+          <div className="path">
+            <Stem />
+            <ol>
+              {g.items.map((j) => (
+                <li key={j.role.en} data-r="">
+                  <Sprout />
+                  <p className="when">{j.when[lang]}</p>
+                  <h3>{j.role[lang]}</h3>
+                  <p className="org">{j.org[lang]}</p>
+                  <ul className="list">{j.points.map((x) => <li key={x.en}>{x[lang]}</li>)}</ul>
+                  {j.gharsa && <a className="more" href={href(lang, "environment")}>{gharsaLink[lang]}</a>}
+                  {j.photo && <figure><Photo photo={j.photo === "youthDay" ? youthDay : sitePhoto(j.photo)} alt="" sizes="(min-width: 960px) 40vw, 84vw" /><figcaption>{(j.caption ?? (youthDay as Partial<T>))[lang]}</figcaption></figure>}
+                </li>
+              ))}
+            </ol>
+          </div>
         </Topic>
       ))}
     </>
@@ -216,11 +236,11 @@ function Education({ lang }: { lang: Lang }) {
         <div className="fact"><p className="big">{study[0].rows[0].what[lang]}</p><p>{study[0].rows[0].note?.[lang]}</p></div>
       </Head>
       {study.map((s) => (
-        <Topic key={s.id} id={s.id} title={s.title[lang]}>
+        <Topic key={s.id} id={s.id} title={s.title[lang]} tint={s.id === "training"}>
           <dl className="study">{s.rows.map((r) => <div key={r.what.en}><dt>{r.when[lang]}</dt><dd><strong>{r.what[lang]}</strong>{r.note && <span>{r.note[lang]}</span>}{r === study[0].rows[0] && (
             <div className="research"><h3>{research.title[lang]}</h3><p>{species(research.text[lang])}</p><p className="status">{research.status[lang]}</p></div>
           )}</dd></div>)}</dl>
-          {s.id === "training" && <figure className="proof"><Photo photo={sitePhoto("certificate")} alt="" sizes="(min-width: 980px) 58vw, 92vw" /><figcaption>{certificate[lang]}</figcaption></figure>}
+          {s.id === "training" && <figure className="proof"><div data-r="wipe"><Photo photo={sitePhoto("certificate")} alt="" sizes="(min-width: 980px) 58vw, 92vw" /></div><figcaption>{certificate[lang]}</figcaption></figure>}
         </Topic>
       ))}
     </>
@@ -253,6 +273,7 @@ export function Page({ lang, page }: { lang: Lang; page: PageId }) {
           {analytics.websiteId && <p className="counted">{ui.counted[lang]}</p>}
         </div>
       </footer>
+      <Reveals />
     </>
   );
 }

@@ -23,7 +23,7 @@ const pick = (id: string) => gallery.find((p) => p.id === id) ?? gallery[0];
 export const missionTeam = pick("g-akakus-team");
 export const youthDay = pick("g-youth-day");
 export const sitePhoto = (name: SitePhoto): PhotoData => manifest.site[name];
-export const galleryPhotos = [...gallery.filter((p) => p !== missionTeam && p !== youthDay), sitePhoto("circle"), sitePhoto("wall")];
+export const galleryPhotos = gallery.filter((p) => p !== missionTeam && p !== youthDay);
 
 const url = (p: PhotoData, w: number) => `${base}/photos/${p.file}-${w}.webp`;
 

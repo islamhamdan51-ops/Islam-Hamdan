@@ -1,12 +1,10 @@
 import type { SitePhoto } from "@/components/site/Photo";
 
 /* ---------- languages and pages ---------- */
-export const langs = ["en", "es", "fr", "ar"] as const;
+export const langs = ["en", "ar", "es", "fr"] as const;
 export type Lang = (typeof langs)[number];
 export type T = Record<Lang, string>;
 export const langNames: T = { en: "English", es: "Español", fr: "Français", ar: "العربية" };
-/** What the language switch shows. */
-export const langTabs: T = { en: "EN", es: "ES", fr: "FR", ar: "عربي" };
 export const dir = (lang: Lang) => (lang === "ar" ? "rtl" : "ltr");
 export const person = {
   first: { en: "Islam", es: "Islam", fr: "Islam", ar: "إسلام" },
@@ -227,6 +225,12 @@ export const gharsa = {
       ],
     },
     next: { title: { en: "What happens next", es: "Qué viene ahora", fr: "Et maintenant", ar: "ما الخطوة التالية" }, text: { en: "Seedlings are checked every month to measure survival.", es: "Los plantones se revisan cada mes para medir su supervivencia.", fr: "Les plants sont contrôlés chaque mois pour mesurer leur survie.", ar: "نتابع الشتلات كل شهر لقياس نسبة بقائها." } },
+    stops: [
+      { photo: "wall", place: { en: "Al-Awaynat", es: "Al-Awaynat", fr: "Al-Awaynat", ar: "العوينات" }, text: { en: "The wall reads “Al-Awaynat brings all Libyans together”.", es: "En el muro se lee: «Al-Awaynat une a todos los libios».", fr: "Sur le mur : « Al-Awaynat réunit tous les Libyens ».", ar: "على الجدار عبارة: «العوينات تجمع كل الليبيين»." } },
+      { photo: "falcon", place: { en: "Tahala", es: "Tahala", fr: "Tahala", ar: "تهالة" }, text: { en: "A pause with a local falcon between two rounds of planting.", es: "Una pausa con un halcón local entre dos rondas de plantación.", fr: "Une pause avec un faucon local entre deux séries de plantations.", ar: "استراحة مع صقر من المنطقة بين جولتَي زراعة." } },
+      { photo: "barkat-planting", place: { en: "Al-Barkat", es: "Al-Barkat", fr: "Al-Barkat", ar: "البركت" }, text: { en: "Planting beside the town's water tower.", es: "Plantación junto al depósito de agua del pueblo.", fr: "Plantation près du château d'eau de la ville.", ar: "الزراعة بجوار خزان مياه البلدة." } },
+      { photo: "circle", place: { en: "Ghat", es: "Ghat", fr: "Ghat", ar: "غات" }, text: { en: "Environmental awareness circles with school students.", es: "Círculos de sensibilización ambiental con estudiantes.", fr: "Des cercles de sensibilisation à l'environnement avec des élèves.", ar: "حلقات توعية بيئية مع طلاب المدارس." } },
+    ] as { photo: SitePhoto; place: T; text: T }[],
   },
   field: { id: "in-the-field", title: { en: "In the field", es: "Sobre el terreno", fr: "Sur le terrain", ar: "من الميدان" } },
 };
@@ -286,7 +290,7 @@ export const projects: { id: string; photo: SitePhoto; url: string; mark: string
 
 /* ---------- experience ---------- */
 /** points: outcomes and responsibilities, most telling first */
-type Job = { when: T; role: T; org: T; points: T[]; gharsa?: boolean; photo?: "award" | "youthDay"; caption?: T };
+type Job = { when: T; role: T; org: T; points: T[]; gharsa?: boolean; photo?: "award" | "youthDay" | "youth-leaders"; caption?: T };
 export const jobs: { id: string; title: T; items: Job[] }[] = [
   {
     id: "projects-and-field",
@@ -329,6 +333,8 @@ export const jobs: { id: string; title: T; items: Job[] }[] = [
         points: [
           { en: "Represented the district at the Local Leadership Youth Camp", es: "Representé al distrito en el campamento juvenil de liderazgo local", fr: "Représentation du quartier au camp de jeunes sur le leadership local", ar: "مثّلت المحلة في مخيم القيادات المحلية للشباب" },
         ],
+        photo: "youth-leaders",
+        caption: { en: "On stage at the closing ceremony for youth leaders, Tripoli Center", es: "En el escenario, en la ceremonia de clausura para líderes juveniles, Trípoli Centro", fr: "Sur scène, à la cérémonie de clôture des jeunes leaders, Tripoli-Centre", ar: "على المسرح في حفل ختام القيادات الشبابية، بلدية طرابلس المركز" },
       },
     ],
   },
