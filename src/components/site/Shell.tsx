@@ -12,7 +12,7 @@ const text = IBM_Plex_Sans({ subsets: ["latin", "latin-ext"], weight: ["400", "5
 // only Arabic pages use it, so the others do not preload it
 const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--text-ar", display: "swap", preload: false, adjustFontFallback: false });
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#1d1524" };
 
 const cover = (lang: Lang) => (lang === "ar" ? "/og-ar.jpg" : "/og.jpg");
 
