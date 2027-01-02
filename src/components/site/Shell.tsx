@@ -56,7 +56,7 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
         {children}
         {analytics.websiteId && (
           <>
-            <script defer src="https://cloud.umami.is/script.js" data-website-id={analytics.websiteId} data-domains={analytics.domains} data-do-not-track="true" />
+            <script async src="https://cloud.umami.is/script.js" data-website-id={analytics.websiteId} data-domains={analytics.domains} data-do-not-track="true" />
             <Clicks lang={lang} />
           </>
         )}
