@@ -91,7 +91,7 @@ export const links = {
  * Visit and click counts, by Umami (no cookies, no personal data).
  * Paste the website ID from umami.is between the quotes to turn it on. The ID is public, not a password.
  */
-export const analytics = { websiteId: "", domains: "islam-hamdan.vercel.app,islamhamdan51-ops.github.io" };
+export const analytics = { websiteId: "", domains: "islamhamdan.ly" };
 
 export const ui = {
   skip: { en: "Skip to content", es: "Ir al contenido", fr: "Aller au contenu", ar: "انتقل إلى المحتوى" },
